@@ -1,6 +1,413 @@
 {
-  "lastUpdated": "2026-07-17T04:20:31.052Z",
+  "lastUpdated": "2026-07-17T04:43:47.413Z",
   "versions": [
+    {
+      "id": "version-2026-07-17T04:43:47.413Z",
+      "createdAt": "2026-07-17T04:43:47.413Z",
+      "reason": "Cambios guardados (2): Inicio de vacaciones de Andres Neira: sin fecha → 2026-07-16 | Fin de vacaciones de Andres Neira: sin fecha → 2026-07-22",
+      "stateSnapshot": {
+        "logicVersion": 1,
+        "people": [
+          {
+            "id": "nata",
+            "name": "Natalia Granados",
+            "vacationStart": "",
+            "vacationEnd": ""
+          },
+          {
+            "id": "alejo",
+            "name": "Alejo",
+            "vacationStart": "2026-07-20",
+            "vacationEnd": "2026-07-31"
+          },
+          {
+            "id": "jhohanson",
+            "name": "Jhohanson Jovel",
+            "vacationStart": "2026-07-20",
+            "vacationEnd": "2026-07-24"
+          },
+          {
+            "id": "david",
+            "name": "David Forero",
+            "vacationStart": "2026-07-20",
+            "vacationEnd": "2026-08-07"
+          },
+          {
+            "id": "daniela",
+            "name": "Daniela Baena",
+            "vacationStart": "",
+            "vacationEnd": ""
+          },
+          {
+            "id": "andres",
+            "name": "Andres Neira",
+            "vacationStart": "2026-07-16",
+            "vacationEnd": "2026-07-22"
+          },
+          {
+            "id": "luis",
+            "name": "Luis Crispim",
+            "vacationStart": "",
+            "vacationEnd": ""
+          }
+        ],
+        "customHolidays": [],
+        "taskState": {
+          "ba": {
+            "nextIndex": 1,
+            "pendingPersonIds": [],
+            "currentPersonId": "nata",
+            "lastProcessedDate": "2026-07-13",
+            "currentWasPending": false
+          },
+          "report": {
+            "nextIndex": 3,
+            "pendingPersonIds": [
+              "alejo"
+            ],
+            "currentPersonId": "jhohanson",
+            "lastProcessedDate": "2026-07-16",
+            "currentWasPending": false
+          },
+          "repository": {
+            "nextIndex": 3,
+            "pendingPersonIds": [],
+            "currentPersonId": "jhohanson",
+            "lastProcessedDate": "2026-07-16",
+            "currentWasPending": false
+          },
+          "split": {
+            "nextIndex": 5,
+            "pendingPersonIds": [
+              "david"
+            ],
+            "currentPersonId": "daniela",
+            "lastProcessedDate": "2026-07-16",
+            "currentWasPending": false
+          }
+        },
+        "history": [
+          {
+            "id": "6ffde0ce-1336-46e5-9c5c-ff4289823ea3",
+            "taskId": "split",
+            "taskName": "Stories Split",
+            "assignedPersonId": "daniela",
+            "assignedPersonName": "Daniela Baena",
+            "rotationDate": "2026-07-16",
+            "periodEnd": "2026-07-29",
+            "deliveryDate": "2026-07-29",
+            "wasPending": false,
+            "summary": "Stories Split: Daniela Baena"
+          },
+          {
+            "id": "375085d8-04a2-44fd-95e2-d0c26077e645",
+            "taskId": "repository",
+            "taskName": "TP & Repository",
+            "assignedPersonId": "jhohanson",
+            "assignedPersonName": "Jhohanson Jovel",
+            "rotationDate": "2026-07-16",
+            "periodEnd": "2026-07-29",
+            "deliveryDate": "2026-07-29",
+            "wasPending": false,
+            "summary": "TP & Repository: Jhohanson Jovel"
+          },
+          {
+            "id": "07a40cfc-7a6a-4822-aebc-60f8020b5b70",
+            "taskId": "report",
+            "taskName": "Testing Report",
+            "assignedPersonId": "jhohanson",
+            "assignedPersonName": "Jhohanson Jovel",
+            "rotationDate": "2026-07-16",
+            "periodEnd": "2026-07-29",
+            "deliveryDate": "2026-07-29",
+            "wasPending": false,
+            "summary": "Testing Report: Jhohanson Jovel"
+          },
+          {
+            "id": "2396da43-76e7-4bde-b1ba-90e5c3424f8d",
+            "taskId": "ba",
+            "taskName": "BA",
+            "assignedPersonId": "nata",
+            "assignedPersonName": "Natalia Granados",
+            "rotationDate": "2026-07-13",
+            "periodEnd": "2026-07-19",
+            "deliveryDate": "2026-07-13",
+            "wasPending": false,
+            "summary": "BA: Natalia Granados"
+          }
+        ]
+      }
+    },
+    {
+      "id": "version-2026-07-17T04:41:25.613Z",
+      "createdAt": "2026-07-17T04:41:25.613Z",
+      "reason": "Cambios guardados (6): Inicio de vacaciones de Alejo: sin fecha → 2026-07-20 | Fin de vacaciones de Alejo: sin fecha → 2026-07-31 | Inicio de vacaciones de Andres Neira: sin fecha → 2026-07-27 | Vacaciones eliminadas para Andres Neira. Rango anterior: 2026-07-27 al sin final | Inicio de vacaciones de David Forero: sin fecha → 2026-07-20 | Fin de vacaciones de David Forero: sin fecha → 2026-08-07",
+      "stateSnapshot": {
+        "logicVersion": 1,
+        "people": [
+          {
+            "id": "nata",
+            "name": "Natalia Granados",
+            "vacationStart": "",
+            "vacationEnd": ""
+          },
+          {
+            "id": "alejo",
+            "name": "Alejo",
+            "vacationStart": "2026-07-20",
+            "vacationEnd": "2026-07-31"
+          },
+          {
+            "id": "jhohanson",
+            "name": "Jhohanson Jovel",
+            "vacationStart": "2026-07-20",
+            "vacationEnd": "2026-07-24"
+          },
+          {
+            "id": "david",
+            "name": "David Forero",
+            "vacationStart": "2026-07-20",
+            "vacationEnd": "2026-08-07"
+          },
+          {
+            "id": "daniela",
+            "name": "Daniela Baena",
+            "vacationStart": "",
+            "vacationEnd": ""
+          },
+          {
+            "id": "andres",
+            "name": "Andres Neira",
+            "vacationStart": "",
+            "vacationEnd": ""
+          },
+          {
+            "id": "luis",
+            "name": "Luis Crispim",
+            "vacationStart": "",
+            "vacationEnd": ""
+          }
+        ],
+        "customHolidays": [],
+        "taskState": {
+          "ba": {
+            "nextIndex": 1,
+            "pendingPersonIds": [],
+            "currentPersonId": "nata",
+            "lastProcessedDate": "2026-07-13",
+            "currentWasPending": false
+          },
+          "report": {
+            "nextIndex": 3,
+            "pendingPersonIds": [
+              "alejo"
+            ],
+            "currentPersonId": "jhohanson",
+            "lastProcessedDate": "2026-07-16",
+            "currentWasPending": false
+          },
+          "repository": {
+            "nextIndex": 3,
+            "pendingPersonIds": [],
+            "currentPersonId": "jhohanson",
+            "lastProcessedDate": "2026-07-16",
+            "currentWasPending": false
+          },
+          "split": {
+            "nextIndex": 5,
+            "pendingPersonIds": [
+              "david"
+            ],
+            "currentPersonId": "daniela",
+            "lastProcessedDate": "2026-07-16",
+            "currentWasPending": false
+          }
+        },
+        "history": [
+          {
+            "id": "860dc130-1342-4ebd-80b4-9838cd3aebe4",
+            "taskId": "split",
+            "taskName": "Stories Split",
+            "assignedPersonId": "daniela",
+            "assignedPersonName": "Daniela Baena",
+            "rotationDate": "2026-07-16",
+            "periodEnd": "2026-07-29",
+            "deliveryDate": "2026-07-29",
+            "wasPending": false,
+            "summary": "Stories Split: Daniela Baena"
+          },
+          {
+            "id": "31884716-bb81-4fa4-93b6-c8e595d5d208",
+            "taskId": "repository",
+            "taskName": "TP & Repository",
+            "assignedPersonId": "jhohanson",
+            "assignedPersonName": "Jhohanson Jovel",
+            "rotationDate": "2026-07-16",
+            "periodEnd": "2026-07-29",
+            "deliveryDate": "2026-07-29",
+            "wasPending": false,
+            "summary": "TP & Repository: Jhohanson Jovel"
+          },
+          {
+            "id": "7f274ad2-dc6b-47e1-92e9-cd4bdcb69ab2",
+            "taskId": "report",
+            "taskName": "Testing Report",
+            "assignedPersonId": "jhohanson",
+            "assignedPersonName": "Jhohanson Jovel",
+            "rotationDate": "2026-07-16",
+            "periodEnd": "2026-07-29",
+            "deliveryDate": "2026-07-29",
+            "wasPending": false,
+            "summary": "Testing Report: Jhohanson Jovel"
+          },
+          {
+            "id": "6896d2ab-7dd2-414e-b3fc-5bce2cbf25e8",
+            "taskId": "ba",
+            "taskName": "BA",
+            "assignedPersonId": "nata",
+            "assignedPersonName": "Natalia Granados",
+            "rotationDate": "2026-07-13",
+            "periodEnd": "2026-07-19",
+            "deliveryDate": "2026-07-13",
+            "wasPending": false,
+            "summary": "BA: Natalia Granados"
+          }
+        ]
+      }
+    },
+    {
+      "id": "version-2026-07-17T04:28:27.071Z",
+      "createdAt": "2026-07-17T04:28:27.071Z",
+      "reason": "Vacaciones eliminadas para Alejo. Rango anterior: 2026-07-20 al 2026-07-31",
+      "stateSnapshot": {
+        "logicVersion": 1,
+        "people": [
+          {
+            "id": "nata",
+            "name": "Natalia Granados",
+            "vacationStart": "",
+            "vacationEnd": ""
+          },
+          {
+            "id": "alejo",
+            "name": "Alejo",
+            "vacationStart": "",
+            "vacationEnd": ""
+          },
+          {
+            "id": "jhohanson",
+            "name": "Jhohanson Jovel",
+            "vacationStart": "2026-07-20",
+            "vacationEnd": "2026-07-24"
+          },
+          {
+            "id": "david",
+            "name": "David Forero",
+            "vacationStart": "",
+            "vacationEnd": ""
+          },
+          {
+            "id": "daniela",
+            "name": "Daniela Baena",
+            "vacationStart": "",
+            "vacationEnd": ""
+          },
+          {
+            "id": "andres",
+            "name": "Andres Neira",
+            "vacationStart": "",
+            "vacationEnd": ""
+          },
+          {
+            "id": "luis",
+            "name": "Luis Crispim",
+            "vacationStart": "",
+            "vacationEnd": ""
+          }
+        ],
+        "customHolidays": [],
+        "taskState": {
+          "ba": {
+            "nextIndex": 1,
+            "pendingPersonIds": [],
+            "currentPersonId": "nata",
+            "lastProcessedDate": "2026-07-13",
+            "currentWasPending": false
+          },
+          "report": {
+            "nextIndex": 2,
+            "pendingPersonIds": [],
+            "currentPersonId": "alejo",
+            "lastProcessedDate": "2026-07-16",
+            "currentWasPending": false
+          },
+          "repository": {
+            "nextIndex": 3,
+            "pendingPersonIds": [],
+            "currentPersonId": "jhohanson",
+            "lastProcessedDate": "2026-07-16",
+            "currentWasPending": false
+          },
+          "split": {
+            "nextIndex": 4,
+            "pendingPersonIds": [],
+            "currentPersonId": "david",
+            "lastProcessedDate": "2026-07-16",
+            "currentWasPending": false
+          }
+        },
+        "history": [
+          {
+            "id": "6bfd1e3f-2002-4ee8-aee1-5874906fb8d1",
+            "taskId": "split",
+            "taskName": "Stories Split",
+            "assignedPersonId": "david",
+            "assignedPersonName": "David Forero",
+            "rotationDate": "2026-07-16",
+            "periodEnd": "2026-07-29",
+            "deliveryDate": "2026-07-29",
+            "wasPending": false,
+            "summary": "Stories Split: David Forero"
+          },
+          {
+            "id": "4f930e54-c902-4a23-a4d9-049ac5e9282a",
+            "taskId": "repository",
+            "taskName": "TP & Repository",
+            "assignedPersonId": "jhohanson",
+            "assignedPersonName": "Jhohanson Jovel",
+            "rotationDate": "2026-07-16",
+            "periodEnd": "2026-07-29",
+            "deliveryDate": "2026-07-29",
+            "wasPending": false,
+            "summary": "TP & Repository: Jhohanson Jovel"
+          },
+          {
+            "id": "8b7f08a2-eeef-490c-bcc3-215716c544f4",
+            "taskId": "report",
+            "taskName": "Testing Report",
+            "assignedPersonId": "alejo",
+            "assignedPersonName": "Alejo",
+            "rotationDate": "2026-07-16",
+            "periodEnd": "2026-07-29",
+            "deliveryDate": "2026-07-29",
+            "wasPending": false,
+            "summary": "Testing Report: Alejo"
+          },
+          {
+            "id": "523e3b58-8886-4f64-8888-71077d131073",
+            "taskId": "ba",
+            "taskName": "BA",
+            "assignedPersonId": "nata",
+            "assignedPersonName": "Natalia Granados",
+            "rotationDate": "2026-07-13",
+            "periodEnd": "2026-07-19",
+            "deliveryDate": "2026-07-13",
+            "wasPending": false,
+            "summary": "BA: Natalia Granados"
+          }
+        ]
+      }
+    },
     {
       "id": "version-2026-07-17T04:20:31.052Z",
       "createdAt": "2026-07-17T04:20:31.052Z",

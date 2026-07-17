@@ -36,8 +36,8 @@
         </h1>
 
         <p>
-          Rotaciones, vacaciones,
-          días hábiles y reportes semanales.
+          Rotaciones, vacaciones, días hábiles
+          y reportes semanales.
         </p>
 
         <div
@@ -49,8 +49,18 @@
       <div class="hero-actions">
 
         <button
+          id="saveChangesButton"
+          class="button button-save"
+          type="button"
+          disabled
+        >
+          Cambios guardados
+        </button>
+
+        <button
           id="exportDataButton"
           class="button button-success"
+          type="button"
         >
           Exportar respaldo
         </button>
@@ -58,6 +68,13 @@
       </div>
 
     </header>
+
+    <section
+      id="unsavedBanner"
+      class="unsaved-banner"
+    >
+      Hay cambios pendientes por guardar en los archivos JSON.
+    </section>
 
     <section class="layout-grid">
 
@@ -71,13 +88,15 @@
             </h2>
 
             <p>
-              Los cambios afectan las rotaciones futuras.
+              Modifica los datos y pulsa Guardar cambios
+              cuando termines.
             </p>
           </div>
 
           <button
             id="addPersonButton"
             class="button"
+            type="button"
           >
             Agregar persona
           </button>
@@ -120,6 +139,7 @@
             <button
               id="addCustomHolidayButton"
               class="button"
+              type="button"
             >
               Agregar
             </button>
@@ -146,23 +166,27 @@
             </span>
 
             <span>
-              Reporte, TP & Repository
-              y Split rotan cada 14 días.
+              Reporte, TP & Repository y Split
+              rotan cada 14 días.
             </span>
 
             <span>
-              Se cuentan únicamente
-              días hábiles colombianos.
+              Se cuentan únicamente días hábiles colombianos.
             </span>
 
             <span>
-              Las tareas quincenales exigen
-              al menos 50 % de disponibilidad.
+              Las tareas quincenales exigen mínimo
+              50 % de disponibilidad.
             </span>
 
             <span>
               La persona debe estar disponible
               el día hábil de entrega.
+            </span>
+
+            <span>
+              Los cambios solo se escriben en los JSON
+              cuando pulsas Guardar cambios.
             </span>
 
           </div>
@@ -190,6 +214,7 @@
           <button
             id="previousButton"
             class="button button-muted"
+            type="button"
           >
             ← Semana anterior
           </button>
@@ -197,6 +222,7 @@
           <button
             id="todayButton"
             class="button"
+            type="button"
           >
             Hoy
           </button>
@@ -204,6 +230,7 @@
           <button
             id="nextButton"
             class="button button-muted"
+            type="button"
           >
             Siguiente semana →
           </button>
@@ -245,6 +272,7 @@
             <button
               id="copyButton"
               class="button"
+              type="button"
             >
               Copiar
             </button>
@@ -252,6 +280,7 @@
             <button
               id="downloadReportButton"
               class="button button-muted"
+              type="button"
             >
               Descargar TXT
             </button>
@@ -309,6 +338,7 @@
           <input
             class="person-name"
             type="text"
+            aria-label="Nombre de la persona"
           >
 
         </div>

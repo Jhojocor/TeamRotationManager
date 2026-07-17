@@ -59,6 +59,12 @@ let reportRepository = {
 
 let viewOffsetDays = 0;
 
+let hasUnsavedChanges = false;
+
+let pendingChangeReasons = [];
+
+let isSaving = false;
+
 const dom = {};
 
 function bindDom() {
@@ -110,6 +116,16 @@ function bindDom() {
   dom.adminStatus =
     document.getElementById(
       "adminStatus"
+    );
+
+  dom.saveChangesButton =
+    document.getElementById(
+      "saveChangesButton"
+    );
+
+  dom.unsavedBanner =
+    document.getElementById(
+      "unsavedBanner"
     );
 }
 
@@ -211,6 +227,46 @@ function normalizeState() {
   synchronizeTaskState(state);
 }
 
+function updateSaveButton() {
+  if (!dom.saveChangesButton) {
+    return;
+  }
+
+  dom.saveChangesButton.classList.toggle(
+    "has-changes",
+    hasUnsavedChanges &&
+    !isSaving
+  );
+
+  dom.saveChangesButton.classList.toggle(
+    "is-saving",
+    isSaving
+  );
+
+  dom.saveChangesButton.disabled =
+    !isAdminMode() ||
+    !hasUnsavedChanges ||
+    isSaving;
+
+  if (isSaving) {
+    dom.saveChangesButton.textContent =
+      "Guardando...";
+  } else if (hasUnsavedChanges) {
+    dom.saveChangesButton.textContent =
+      "Guardar cambios pendientes";
+  } else {
+    dom.saveChangesButton.textContent =
+      "Cambios guardados";
+  }
+
+  if (dom.unsavedBanner) {
+    dom.unsavedBanner.classList.toggle(
+      "visible",
+      hasUnsavedChanges
+    );
+  }
+}
+
 async function refreshRepository() {
   try {
     const repositoryData =
@@ -241,7 +297,23 @@ async function refreshRepository() {
   }
 }
 
-async function commitStateChange(
+function addPendingReason(reason) {
+  if (!reason) {
+    return;
+  }
+
+  if (
+    !pendingChangeReasons.includes(
+      reason
+    )
+  ) {
+    pendingChangeReasons.push(
+      reason
+    );
+  }
+}
+
+function markStateAsChanged(
   reason,
   {
     recalculate = true,
@@ -256,24 +328,80 @@ async function commitStateChange(
     return;
   }
 
-  try {
-    if (recalculate) {
-      clearHolidayCache();
+  if (recalculate) {
+    clearHolidayCache();
 
-      recalculateStateUntil(
-        state,
-        getTodayString()
-      );
-    } else {
-      synchronizeTaskState(
-        state
-      );
-    }
-
-    saveLocalFallback(
+    recalculateStateUntil(
+      state,
+      getTodayString()
+    );
+  } else {
+    synchronizeTaskState(
       state
     );
+  }
 
+  addPendingReason(reason);
+
+  hasUnsavedChanges = true;
+
+  saveLocalFallback(state);
+
+  if (render) {
+    renderAll();
+  } else {
+    updateSaveButton();
+  }
+
+  showMessage(
+    "Cambio pendiente. Pulsa Guardar cambios."
+  );
+}
+
+function buildSaveReason() {
+  if (
+    pendingChangeReasons.length === 0
+  ) {
+    return "Cambios manuales guardados";
+  }
+
+  if (
+    pendingChangeReasons.length === 1
+  ) {
+    return pendingChangeReasons[0];
+  }
+
+  return (
+    `Cambios guardados (${pendingChangeReasons.length}): ` +
+    pendingChangeReasons.join(" | ")
+  );
+}
+
+async function savePendingChanges() {
+  if (!isAdminMode()) {
+    showMessage(
+      "La aplicación está en modo lectura."
+    );
+
+    return;
+  }
+
+  if (!hasUnsavedChanges) {
+    showMessage(
+      "No hay cambios pendientes."
+    );
+
+    return;
+  }
+
+  const reason =
+    buildSaveReason();
+
+  isSaving = true;
+
+  updateSaveButton();
+
+  try {
     const result =
       await saveStateToRepository(
         state,
@@ -282,24 +410,36 @@ async function commitStateChange(
 
     await refreshRepository();
 
-    if (render) {
-      renderAll();
-    }
+    hasUnsavedChanges = false;
+
+    pendingChangeReasons = [];
+
+    saveLocalFallback(state);
+
+    isSaving = false;
+
+    renderAll();
 
     if (result.versionCreated) {
       showMessage(
-        `Cambio guardado: ${reason}`
+        "Cambios guardados y versión creada."
       );
     } else {
       showMessage(
-        "No hubo cambios nuevos para guardar."
+        "El estado ya estaba actualizado."
       );
     }
   } catch (error) {
     console.error(error);
 
+    isSaving = false;
+
+    hasUnsavedChanges = true;
+
+    updateSaveButton();
+
     showMessage(
-      "El cambio quedó guardado en el navegador, pero no en los archivos JSON."
+      "No se pudieron guardar los cambios en los JSON."
     );
   }
 }
@@ -731,7 +871,7 @@ function renderPeople() {
 
       nameInput.addEventListener(
         "change",
-        async event => {
+        event => {
           const previousName =
             person.name;
 
@@ -747,7 +887,7 @@ function renderPeople() {
           person.name =
             newName;
 
-          await commitStateChange(
+          markStateAsChanged(
             `Nombre actualizado: ${previousName} → ${newName}`,
             {
               recalculate: false
@@ -758,7 +898,7 @@ function renderPeople() {
 
       startInput.addEventListener(
         "change",
-        async event => {
+        event => {
           const previousDate =
             person.vacationStart;
 
@@ -774,7 +914,7 @@ function renderPeople() {
           person.vacationStart =
             newDate;
 
-          await commitStateChange(
+          markStateAsChanged(
             `Inicio de vacaciones de ${person.name}: ` +
             `${previousDate || "sin fecha"} → ` +
             `${newDate || "sin fecha"}`
@@ -784,7 +924,7 @@ function renderPeople() {
 
       endInput.addEventListener(
         "change",
-        async event => {
+        event => {
           const previousDate =
             person.vacationEnd;
 
@@ -800,7 +940,7 @@ function renderPeople() {
           person.vacationEnd =
             newDate;
 
-          await commitStateChange(
+          markStateAsChanged(
             `Fin de vacaciones de ${person.name}: ` +
             `${previousDate || "sin fecha"} → ` +
             `${newDate || "sin fecha"}`
@@ -810,7 +950,7 @@ function renderPeople() {
 
       clearButton.addEventListener(
         "click",
-        async () => {
+        () => {
           if (
             !person.vacationStart &&
             !person.vacationEnd
@@ -829,7 +969,7 @@ function renderPeople() {
           person.vacationStart = "";
           person.vacationEnd = "";
 
-          await commitStateChange(
+          markStateAsChanged(
             `Vacaciones eliminadas para ${person.name}. ` +
             `Rango anterior: ${previousRange}`
           );
@@ -838,7 +978,7 @@ function renderPeople() {
 
       removeButton.addEventListener(
         "click",
-        async () => {
+        () => {
           if (
             !confirm(
               `¿Eliminar a ${person.name}?`
@@ -857,7 +997,7 @@ function renderPeople() {
                 person.id
             );
 
-          await commitStateChange(
+          markStateAsChanged(
             `Persona eliminada: ${removedName}`
           );
         }
@@ -906,6 +1046,7 @@ function renderCustomHolidays() {
                       small-button-danger
                     "
                     data-remove-holiday="${dateString}"
+                    type="button"
                   >
                     Eliminar
                   </button>
@@ -926,7 +1067,7 @@ function renderCustomHolidays() {
       button => {
         button.addEventListener(
           "click",
-          async () => {
+          () => {
             const removedDate =
               button.dataset
                 .removeHoliday;
@@ -939,7 +1080,7 @@ function renderCustomHolidays() {
                     removedDate
                 );
 
-            await commitStateChange(
+            markStateAsChanged(
               `Día no laboral eliminado: ${removedDate}`
             );
           }
@@ -1267,8 +1408,7 @@ function renderReportRepository() {
             </div>
 
             ${
-              report.absentPeople
-                .length
+              report.absentPeople.length
                 ? `
                   <p>
                     Ausentes:
@@ -1290,6 +1430,7 @@ function renderReportRepository() {
               <button
                 class="small-button"
                 data-view-report="${report.id}"
+                type="button"
               >
                 Ver
               </button>
@@ -1297,6 +1438,7 @@ function renderReportRepository() {
               <button
                 class="small-button"
                 data-download-report="${report.id}"
+                type="button"
               >
                 Descargar
               </button>
@@ -1419,6 +1561,7 @@ function renderAll() {
   renderCustomHolidays();
   renderAssignments();
   renderReportRepository();
+  updateSaveButton();
 }
 
 function showMessage(message) {
@@ -1447,6 +1590,13 @@ function showMessage(message) {
 }
 
 function bindEvents() {
+  dom.saveChangesButton.addEventListener(
+    "click",
+    async () => {
+      await savePendingChanges();
+    }
+  );
+
   document
     .getElementById(
       "previousButton"
@@ -1492,7 +1642,7 @@ function bindEvents() {
     )
     .addEventListener(
       "click",
-      async () => {
+      () => {
         if (!isAdminMode()) {
           return;
         }
@@ -1515,8 +1665,8 @@ function bindEvents() {
           newPerson
         );
 
-        await commitStateChange(
-          `Persona agregada: ${newPerson.name}`
+        markStateAsChanged(
+          "Nueva persona agregada al equipo"
         );
       }
     );
@@ -1527,7 +1677,7 @@ function bindEvents() {
     )
     .addEventListener(
       "click",
-      async () => {
+      () => {
         if (!isAdminMode()) {
           return;
         }
@@ -1568,7 +1718,7 @@ function bindEvents() {
 
         input.value = "";
 
-        await commitStateChange(
+        markStateAsChanged(
           `Día no laboral agregado: ${dateString}`
         );
       }
@@ -1645,6 +1795,20 @@ function bindEvents() {
         );
       }
     );
+
+  window.addEventListener(
+    "beforeunload",
+    event => {
+      if (!hasUnsavedChanges) {
+        return;
+      }
+
+      event.preventDefault();
+
+      event.returnValue =
+        "";
+    }
+  );
 }
 
 async function initialize() {
@@ -1702,6 +1866,7 @@ async function initialize() {
   );
 
   bindEvents();
+
   renderAll();
 }
 

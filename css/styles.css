@@ -67,7 +67,7 @@ input:disabled {
 }
 
 .hero {
-  margin-bottom: 22px;
+  margin-bottom: 18px;
 }
 
 .card-header {
@@ -149,6 +149,28 @@ p {
   color: #475569;
 }
 
+.unsaved-banner {
+  display: none;
+
+  margin-bottom: 18px;
+  padding: 13px 16px;
+
+  border:
+    1px solid
+    #fed7aa;
+
+  border-radius: 14px;
+
+  background: #fff7ed;
+  color: #9a3412;
+
+  font-weight: 750;
+}
+
+.unsaved-banner.visible {
+  display: block;
+}
+
 .card {
   margin-bottom: 18px;
   padding: 22px;
@@ -187,10 +209,16 @@ p {
   color: white;
 
   font-weight: 750;
+
+  transition:
+    transform 0.15s ease,
+    filter 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
 .button:hover:not(:disabled) {
   filter: brightness(0.97);
+  transform: translateY(-1px);
 }
 
 .button-muted {
@@ -206,6 +234,36 @@ p {
 .button-danger {
   background: #fee2e2;
   color: #b91c1c;
+}
+
+.button-save {
+  min-width: 180px;
+
+  background: #cbd5e1;
+  color: #64748b;
+}
+
+.button-save.has-changes {
+  background: #ea580c;
+  color: white;
+
+  box-shadow:
+    0 0 0 4px
+    rgba(
+      234,
+      88,
+      12,
+      0.16
+    );
+}
+
+.button-save.is-saving {
+  background: #2563eb;
+  color: white;
+}
+
+.button-save:disabled {
+  opacity: 1;
 }
 
 .layout-grid {
@@ -297,6 +355,23 @@ p {
   border-radius: 10px;
 
   background: white;
+}
+
+.person-name:focus,
+.vacation-date:focus,
+.custom-holiday-date:focus {
+  outline: none;
+
+  border-color: #6366f1;
+
+  box-shadow:
+    0 0 0 3px
+    rgba(
+      99,
+      102,
+      241,
+      0.14
+    );
 }
 
 .status-pill {
@@ -791,8 +866,7 @@ p {
   }
 
   .layout-grid {
-    grid-template-columns:
-      1fr;
+    grid-template-columns: 1fr;
   }
 }
 
@@ -801,8 +875,7 @@ p {
 ) {
   .people-grid,
   .split-grid {
-    grid-template-columns:
-      1fr;
+    grid-template-columns: 1fr;
   }
 }
 
@@ -817,8 +890,7 @@ p {
 
   .assignment-grid,
   .person-fields {
-    grid-template-columns:
-      1fr;
+    grid-template-columns: 1fr;
   }
 
   .hero-actions,

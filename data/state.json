@@ -22,8 +22,8 @@
     {
       "id": "david",
       "name": "David Forero",
-      "vacationStart": "",
-      "vacationEnd": ""
+      "vacationStart": "2026-07-20",
+      "vacationEnd": "2026-08-07"
     },
     {
       "id": "daniela",
@@ -34,8 +34,8 @@
     {
       "id": "andres",
       "name": "Andres Neira",
-      "vacationStart": "",
-      "vacationEnd": ""
+      "vacationStart": "2026-07-16",
+      "vacationEnd": "2026-07-22"
     },
     {
       "id": "luis",
@@ -70,28 +70,30 @@
       "currentWasPending": false
     },
     "split": {
-      "nextIndex": 4,
-      "pendingPersonIds": [],
-      "currentPersonId": "david",
+      "nextIndex": 5,
+      "pendingPersonIds": [
+        "david"
+      ],
+      "currentPersonId": "daniela",
       "lastProcessedDate": "2026-07-16",
       "currentWasPending": false
     }
   },
   "history": [
     {
-      "id": "7d8aff9d-1445-4d9f-bf12-a94b8616df22",
+      "id": "6ffde0ce-1336-46e5-9c5c-ff4289823ea3",
       "taskId": "split",
       "taskName": "Stories Split",
-      "assignedPersonId": "david",
-      "assignedPersonName": "David Forero",
+      "assignedPersonId": "daniela",
+      "assignedPersonName": "Daniela Baena",
       "rotationDate": "2026-07-16",
       "periodEnd": "2026-07-29",
       "deliveryDate": "2026-07-29",
       "wasPending": false,
-      "summary": "Stories Split: David Forero"
+      "summary": "Stories Split: Daniela Baena"
     },
     {
-      "id": "57d485dc-afaa-47ab-9dfc-ffcb6df1b99f",
+      "id": "375085d8-04a2-44fd-95e2-d0c26077e645",
       "taskId": "repository",
       "taskName": "TP & Repository",
       "assignedPersonId": "jhohanson",
@@ -103,7 +105,7 @@
       "summary": "TP & Repository: Jhohanson Jovel"
     },
     {
-      "id": "224d9141-b34e-4d70-8221-5ba25ee365cc",
+      "id": "07a40cfc-7a6a-4822-aebc-60f8020b5b70",
       "taskId": "report",
       "taskName": "Testing Report",
       "assignedPersonId": "jhohanson",
@@ -115,7 +117,7 @@
       "summary": "Testing Report: Jhohanson Jovel"
     },
     {
-      "id": "43017903-b4cc-4850-8f23-39e9db49503b",
+      "id": "2396da43-76e7-4bde-b1ba-90e5c3424f8d",
       "taskId": "ba",
       "taskName": "BA",
       "assignedPersonId": "nata",
