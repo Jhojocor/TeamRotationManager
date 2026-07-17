@@ -1,0 +1,13 @@
+{
+  "name": "team-rotation-manager",
+  "version": "2.0.0",
+  "description": "Administrador de rotaciones, vacaciones y reportes semanales.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "update": "node scripts/update-reports.js",
+    "admin": "node scripts/update-reports.js && node scripts/serve.js",
+    "sync": "node scripts/update-reports.js --git"
+  }
+}

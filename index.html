@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+    name="description"
+    content="Administrador de rotaciones y reportes del equipo."
+  >
+
+  <title>Team Rotation Manager</title>
+
+  <link
+    rel="stylesheet"
+    href="./css/styles.css"
+  >
+</head>
+
+<body>
+  <main class="app-shell">
+
+    <header class="hero">
+
+      <div>
+        <span class="badge">
+          TEAM TOOL
+        </span>
+
+        <h1>
+          Team Rotation Manager
+        </h1>
+
+        <p>
+          Rotaciones, vacaciones,
+          días hábiles y reportes semanales.
+        </p>
+
+        <div
+          id="adminStatus"
+          class="admin-status"
+        ></div>
+      </div>
+
+      <div class="hero-actions">
+
+        <button
+          id="exportDataButton"
+          class="button button-success"
+        >
+          Exportar respaldo
+        </button>
+
+      </div>
+
+    </header>
+
+    <section class="layout-grid">
+
+      <article class="card">
+
+        <div class="card-header">
+
+          <div>
+            <h2>
+              Personas y vacaciones
+            </h2>
+
+            <p>
+              Los cambios afectan las rotaciones futuras.
+            </p>
+          </div>
+
+          <button
+            id="addPersonButton"
+            class="button"
+          >
+            Agregar persona
+          </button>
+
+        </div>
+
+        <div
+          id="peopleList"
+          class="people-grid"
+        ></div>
+
+      </article>
+
+      <aside>
+
+        <article class="card">
+
+          <div class="card-header">
+
+            <div>
+              <h2>
+                Días no laborales adicionales
+              </h2>
+
+              <p>
+                Cierres internos o días especiales.
+              </p>
+            </div>
+
+          </div>
+
+          <div class="custom-holiday-form">
+
+            <input
+              id="customHolidayInput"
+              class="custom-holiday-date"
+              type="date"
+            >
+
+            <button
+              id="addCustomHolidayButton"
+              class="button"
+            >
+              Agregar
+            </button>
+
+          </div>
+
+          <div
+            id="customHolidayList"
+            class="custom-holiday-list"
+          ></div>
+
+        </article>
+
+        <article class="card">
+
+          <h2>
+            Reglas
+          </h2>
+
+          <div class="rules-list">
+
+            <span>
+              BA rota cada lunes.
+            </span>
+
+            <span>
+              Reporte, TP & Repository
+              y Split rotan cada 14 días.
+            </span>
+
+            <span>
+              Se cuentan únicamente
+              días hábiles colombianos.
+            </span>
+
+            <span>
+              Las tareas quincenales exigen
+              al menos 50 % de disponibilidad.
+            </span>
+
+            <span>
+              La persona debe estar disponible
+              el día hábil de entrega.
+            </span>
+
+          </div>
+
+        </article>
+
+      </aside>
+
+    </section>
+
+    <section class="card">
+
+      <div class="card-header">
+
+        <div>
+          <h2>
+            Asignaciones
+          </h2>
+
+          <p id="assignmentDate"></p>
+        </div>
+
+        <div class="header-actions">
+
+          <button
+            id="previousButton"
+            class="button button-muted"
+          >
+            ← Semana anterior
+          </button>
+
+          <button
+            id="todayButton"
+            class="button"
+          >
+            Hoy
+          </button>
+
+          <button
+            id="nextButton"
+            class="button button-muted"
+          >
+            Siguiente semana →
+          </button>
+
+        </div>
+
+      </div>
+
+      <div
+        id="viewBanner"
+        class="view-banner"
+      ></div>
+
+      <div
+        id="assignments"
+        class="assignment-grid"
+      ></div>
+
+    </section>
+
+    <section class="split-grid">
+
+      <article class="card">
+
+        <div class="card-header">
+
+          <div>
+            <h2>
+              Reporte actual
+            </h2>
+
+            <p>
+              Copia o descarga la vista seleccionada.
+            </p>
+          </div>
+
+          <div class="header-actions">
+
+            <button
+              id="copyButton"
+              class="button"
+            >
+              Copiar
+            </button>
+
+            <button
+              id="downloadReportButton"
+              class="button button-muted"
+            >
+              Descargar TXT
+            </button>
+
+          </div>
+
+        </div>
+
+        <pre
+          id="reportPreview"
+          class="report"
+        ></pre>
+
+      </article>
+
+      <article class="card">
+
+        <div class="card-header">
+
+          <div>
+            <h2>
+              Repositorio de reportes
+            </h2>
+
+            <p>
+              Reportes generados cada viernes.
+            </p>
+          </div>
+
+        </div>
+
+        <div
+          id="reportRepositoryList"
+          class="repository-list"
+        ></div>
+
+      </article>
+
+    </section>
+
+  </main>
+
+  <template id="personTemplate">
+
+    <article class="person-card">
+
+      <div class="person-card-top">
+
+        <div class="person-identity">
+
+          <div class="avatar">
+            NN
+          </div>
+
+          <input
+            class="person-name"
+            type="text"
+          >
+
+        </div>
+
+        <div class="status-container"></div>
+
+      </div>
+
+      <div class="person-fields">
+
+        <label class="field">
+
+          <span>
+            Vacaciones desde
+          </span>
+
+          <input
+            class="vacation-start vacation-date"
+            type="date"
+          >
+
+        </label>
+
+        <label class="field">
+
+          <span>
+            Vacaciones hasta
+          </span>
+
+          <input
+            class="vacation-end vacation-date"
+            type="date"
+          >
+
+        </label>
+
+      </div>
+
+      <div class="person-info"></div>
+
+      <div class="next-tasks"></div>
+
+      <div class="person-actions">
+
+        <button
+          class="clear-vacation small-button"
+          type="button"
+        >
+          Limpiar vacaciones
+        </button>
+
+        <button
+          class="remove-person small-button small-button-danger"
+          type="button"
+        >
+          Eliminar
+        </button>
+
+      </div>
+
+    </article>
+
+  </template>
+
+  <div
+    id="statusMessage"
+    class="status-message"
+  ></div>
+
+  <script
+    type="module"
+    src="./js/app.js"
+  ></script>
+
+</body>
+</html>
