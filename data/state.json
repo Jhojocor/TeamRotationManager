@@ -77,7 +77,7 @@
   },
   "history": [
     {
-      "id": "4facb59d-2d09-469d-9a02-85bafd02842f",
+      "id": "21a2c86c-60b1-4352-9e04-3c36682ebdf0",
       "taskId": "split",
       "taskName": "Stories Split",
       "assignedPersonId": "david",
@@ -89,7 +89,7 @@
       "summary": "Stories Split: David Forero"
     },
     {
-      "id": "5814a3d8-047e-4382-b963-8add6b517953",
+      "id": "2f044b64-c53a-4178-a03b-beaead57a495",
       "taskId": "repository",
       "taskName": "TP & Repository",
       "assignedPersonId": "jhohanson",
@@ -101,7 +101,7 @@
       "summary": "TP & Repository: Jhohanson Jovel"
     },
     {
-      "id": "1c10bb0a-a34b-4130-8107-25e86e543e56",
+      "id": "f6a269f8-99ca-4597-9e2f-83efb8488f81",
       "taskId": "report",
       "taskName": "Testing Report",
       "assignedPersonId": "alejo",
@@ -113,7 +113,7 @@
       "summary": "Testing Report: Alejo"
     },
     {
-      "id": "e2955894-c9ad-4e6e-987c-16278f8627b4",
+      "id": "b55ebae2-3809-4d2e-b9c2-50725406367f",
       "taskId": "ba",
       "taskName": "BA",
       "assignedPersonId": "nata",
