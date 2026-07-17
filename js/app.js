@@ -61,6 +61,8 @@ let viewOffsetDays = 0;
 
 let hasUnsavedChanges = false;
 
+let lastSavedStateSnapshot = "";
+
 let pendingChangeReasons = [];
 
 let isSaving = false;
@@ -227,6 +229,26 @@ function normalizeState() {
   synchronizeTaskState(state);
 }
 
+/*
+  Genera una representación comparable
+  del estado actual.
+*/
+function getComparableStateSnapshot() {
+  return JSON.stringify(state);
+}
+
+/*
+  Compara el estado actual con el último
+  estado guardado en state.json.
+*/
+function refreshUnsavedChangesStatus() {
+  hasUnsavedChanges =
+    getComparableStateSnapshot() !==
+    lastSavedStateSnapshot;
+
+  updateSaveButton();
+}
+
 function updateSaveButton() {
   if (!dom.saveChangesButton) {
     return;
@@ -313,6 +335,14 @@ function addPendingReason(reason) {
   }
 }
 
+/*
+  Marca un cambio como pendiente.
+
+  No escribe todavía en los JSON.
+  Solo recalcula la aplicación,
+  actualiza la interfaz y habilita
+  el botón Guardar cambios.
+*/
 function markStateAsChanged(
   reason,
   {
@@ -343,9 +373,11 @@ function markStateAsChanged(
 
   addPendingReason(reason);
 
-  hasUnsavedChanges = true;
-
   saveLocalFallback(state);
+
+  hasUnsavedChanges =
+    getComparableStateSnapshot() !==
+    lastSavedStateSnapshot;
 
   if (render) {
     renderAll();
@@ -353,9 +385,17 @@ function markStateAsChanged(
     updateSaveButton();
   }
 
-  showMessage(
-    "Cambio pendiente. Pulsa Guardar cambios."
-  );
+  if (hasUnsavedChanges) {
+    showMessage(
+      "Cambio pendiente. Pulsa Guardar cambios."
+    );
+  } else {
+    pendingChangeReasons = [];
+
+    showMessage(
+      "El estado volvió a la versión guardada."
+    );
+  }
 }
 
 function buildSaveReason() {
@@ -377,6 +417,12 @@ function buildSaveReason() {
   );
 }
 
+/*
+  Guarda los cambios pendientes en:
+
+  - data/state.json
+  - data/reports.json > versions
+*/
 async function savePendingChanges() {
   if (!isAdminMode()) {
     showMessage(
@@ -385,6 +431,8 @@ async function savePendingChanges() {
 
     return;
   }
+
+  refreshUnsavedChangesStatus();
 
   if (!hasUnsavedChanges) {
     showMessage(
@@ -410,13 +458,19 @@ async function savePendingChanges() {
 
     await refreshRepository();
 
-    hasUnsavedChanges = false;
+    lastSavedStateSnapshot =
+      getComparableStateSnapshot();
 
-    pendingChangeReasons = [];
+    hasUnsavedChanges =
+      false;
+
+    pendingChangeReasons =
+      [];
+
+    isSaving =
+      false;
 
     saveLocalFallback(state);
-
-    isSaving = false;
 
     renderAll();
 
@@ -432,11 +486,10 @@ async function savePendingChanges() {
   } catch (error) {
     console.error(error);
 
-    isSaving = false;
+    isSaving =
+      false;
 
-    hasUnsavedChanges = true;
-
-    updateSaveButton();
+    refreshUnsavedChangesStatus();
 
     showMessage(
       "No se pudieron guardar los cambios en los JSON."
@@ -869,6 +922,9 @@ function renderPeople() {
       removeButton.disabled =
         !adminMode;
 
+      /*
+        Cambio de nombre.
+      */
       nameInput.addEventListener(
         "change",
         event => {
@@ -884,6 +940,17 @@ function renderPeople() {
             return;
           }
 
+          if (!newName) {
+            event.target.value =
+              previousName;
+
+            showMessage(
+              "El nombre no puede quedar vacío."
+            );
+
+            return;
+          }
+
           person.name =
             newName;
 
@@ -896,6 +963,9 @@ function renderPeople() {
         }
       );
 
+      /*
+        Cambio de fecha inicial.
+      */
       startInput.addEventListener(
         "change",
         event => {
@@ -922,6 +992,9 @@ function renderPeople() {
         }
       );
 
+      /*
+        Cambio de fecha final.
+      */
       endInput.addEventListener(
         "change",
         event => {
@@ -948,12 +1021,21 @@ function renderPeople() {
         }
       );
 
+      /*
+        Limpiar las dos fechas.
+      */
       clearButton.addEventListener(
         "click",
         () => {
+          const previousStart =
+            person.vacationStart;
+
+          const previousEnd =
+            person.vacationEnd;
+
           if (
-            !person.vacationStart &&
-            !person.vacationEnd
+            !previousStart &&
+            !previousEnd
           ) {
             showMessage(
               `${person.name} no tiene vacaciones configuradas.`
@@ -962,20 +1044,24 @@ function renderPeople() {
             return;
           }
 
-          const previousRange =
-            `${person.vacationStart || "sin inicio"} ` +
-            `al ${person.vacationEnd || "sin final"}`;
+          person.vacationStart =
+            "";
 
-          person.vacationStart = "";
-          person.vacationEnd = "";
+          person.vacationEnd =
+            "";
 
           markStateAsChanged(
             `Vacaciones eliminadas para ${person.name}. ` +
-            `Rango anterior: ${previousRange}`
+            `Rango anterior: ` +
+            `${previousStart || "sin inicio"} al ` +
+            `${previousEnd || "sin final"}`
           );
         }
       );
 
+      /*
+        Eliminar una persona.
+      */
       removeButton.addEventListener(
         "click",
         () => {
@@ -1860,6 +1946,19 @@ async function initialize() {
     getTodayString(),
     true
   );
+
+  /*
+    Este snapshot representa el estado
+    realmente guardado al iniciar.
+  */
+  lastSavedStateSnapshot =
+    getComparableStateSnapshot();
+
+  hasUnsavedChanges =
+    false;
+
+  pendingChangeReasons =
+    [];
 
   saveLocalFallback(
     state
