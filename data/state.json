@@ -10,14 +10,14 @@
     {
       "id": "alejo",
       "name": "Alejo",
-      "vacationStart": "",
-      "vacationEnd": ""
+      "vacationStart": "2026-07-20",
+      "vacationEnd": "2026-07-31"
     },
     {
       "id": "jhohanson",
       "name": "Jhohanson Jovel",
-      "vacationStart": "",
-      "vacationEnd": ""
+      "vacationStart": "2026-07-20",
+      "vacationEnd": "2026-07-24"
     },
     {
       "id": "david",
@@ -54,9 +54,11 @@
       "currentWasPending": false
     },
     "report": {
-      "nextIndex": 2,
-      "pendingPersonIds": [],
-      "currentPersonId": "alejo",
+      "nextIndex": 3,
+      "pendingPersonIds": [
+        "alejo"
+      ],
+      "currentPersonId": "jhohanson",
       "lastProcessedDate": "2026-07-16",
       "currentWasPending": false
     },
@@ -77,7 +79,7 @@
   },
   "history": [
     {
-      "id": "30f74b69-ff63-4f76-bbe0-df4235837429",
+      "id": "7cc11e6c-103f-4f85-b5fd-f21e9fba41b9",
       "taskId": "split",
       "taskName": "Stories Split",
       "assignedPersonId": "david",
@@ -89,7 +91,7 @@
       "summary": "Stories Split: David Forero"
     },
     {
-      "id": "f8b546a1-7e64-420a-9ce0-e0a81c7771eb",
+      "id": "40534765-bb18-4186-8c73-48bb7ac20361",
       "taskId": "repository",
       "taskName": "TP & Repository",
       "assignedPersonId": "jhohanson",
@@ -101,19 +103,19 @@
       "summary": "TP & Repository: Jhohanson Jovel"
     },
     {
-      "id": "590d749a-aed9-4786-8e16-9f6dff98f40c",
+      "id": "2c631a36-dae9-42ca-831e-6a5563e771ee",
       "taskId": "report",
       "taskName": "Testing Report",
-      "assignedPersonId": "alejo",
-      "assignedPersonName": "Alejo",
+      "assignedPersonId": "jhohanson",
+      "assignedPersonName": "Jhohanson Jovel",
       "rotationDate": "2026-07-16",
       "periodEnd": "2026-07-29",
       "deliveryDate": "2026-07-29",
       "wasPending": false,
-      "summary": "Testing Report: Alejo"
+      "summary": "Testing Report: Jhohanson Jovel"
     },
     {
-      "id": "3f2822a5-50e8-4232-b3d9-49a00fb7059c",
+      "id": "af806bc2-f158-4a98-96c7-5fd0d0dfbc8d",
       "taskId": "ba",
       "taskName": "BA",
       "assignedPersonId": "nata",
