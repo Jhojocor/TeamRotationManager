@@ -47,10 +47,10 @@
   "customHolidays": [],
   "taskState": {
     "ba": {
-      "nextIndex": 1,
+      "nextIndex": 2,
       "pendingPersonIds": [],
-      "currentPersonId": "nata",
-      "lastProcessedDate": "2026-07-13",
+      "currentPersonId": "alejo",
+      "lastProcessedDate": "2026-07-20",
       "currentWasPending": false
     },
     "report": {
@@ -77,7 +77,7 @@
   },
   "history": [
     {
-      "id": "21a2c86c-60b1-4352-9e04-3c36682ebdf0",
+      "id": "d6c8e5a0-08ef-4c36-984f-3f9ab668aec9",
       "taskId": "split",
       "taskName": "Stories Split",
       "assignedPersonId": "david",
@@ -89,7 +89,7 @@
       "summary": "Stories Split: David Forero"
     },
     {
-      "id": "2f044b64-c53a-4178-a03b-beaead57a495",
+      "id": "ce052c41-dcec-4aee-b67c-3798ef4a191b",
       "taskId": "repository",
       "taskName": "TP & Repository",
       "assignedPersonId": "jhohanson",
@@ -101,7 +101,7 @@
       "summary": "TP & Repository: Jhohanson Jovel"
     },
     {
-      "id": "f6a269f8-99ca-4597-9e2f-83efb8488f81",
+      "id": "b10fd289-4f0f-473c-86a9-8e2d9dc05088",
       "taskId": "report",
       "taskName": "Testing Report",
       "assignedPersonId": "alejo",
@@ -113,7 +113,19 @@
       "summary": "Testing Report: Alejo"
     },
     {
-      "id": "b55ebae2-3809-4d2e-b9c2-50725406367f",
+      "id": "613d9836-f505-4c7b-a35b-57033dd94d61",
+      "taskId": "ba",
+      "taskName": "BA",
+      "assignedPersonId": "alejo",
+      "assignedPersonName": "Alejo",
+      "rotationDate": "2026-07-20",
+      "periodEnd": "2026-07-26",
+      "deliveryDate": "2026-07-21",
+      "wasPending": false,
+      "summary": "BA: Alejo"
+    },
+    {
+      "id": "04d9a669-de4d-448e-82f8-4f2b851996f2",
       "taskId": "ba",
       "taskName": "BA",
       "assignedPersonId": "nata",

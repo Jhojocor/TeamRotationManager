@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-07-17T22:35:10.684Z",
+  "lastUpdated": "2026-07-24T05:42:19.697Z",
   "versions": [
     {
       "id": "version-2026-07-17T13:37:31.658Z",
@@ -2007,6 +2007,63 @@
     }
   ],
   "reports": [
+    {
+      "id": "weekly-report-2026-07-24",
+      "reportDate": "2026-07-24",
+      "createdAt": "2026-07-24T05:41:37.104Z",
+      "assignments": [
+        {
+          "taskId": "ba",
+          "taskName": "BA",
+          "personId": "alejo",
+          "personName": "Alejo",
+          "rotationDate": "2026-07-20",
+          "periodStart": "2026-07-20",
+          "periodEnd": "2026-07-26",
+          "deliveryDate": "2026-07-21",
+          "wasPending": false,
+          "pendingPeople": []
+        },
+        {
+          "taskId": "report",
+          "taskName": "Testing Report",
+          "personId": "alejo",
+          "personName": "Alejo",
+          "rotationDate": "2026-07-16",
+          "periodStart": "2026-07-16",
+          "periodEnd": "2026-07-29",
+          "deliveryDate": "2026-07-29",
+          "wasPending": false,
+          "pendingPeople": []
+        },
+        {
+          "taskId": "repository",
+          "taskName": "TP & Repository",
+          "personId": "jhohanson",
+          "personName": "Jhohanson Jovel",
+          "rotationDate": "2026-07-16",
+          "periodStart": "2026-07-16",
+          "periodEnd": "2026-07-29",
+          "deliveryDate": "2026-07-29",
+          "wasPending": false,
+          "pendingPeople": []
+        },
+        {
+          "taskId": "split",
+          "taskName": "Stories Split",
+          "personId": "david",
+          "personName": "David Forero",
+          "rotationDate": "2026-07-16",
+          "periodStart": "2026-07-16",
+          "periodEnd": "2026-07-29",
+          "deliveryDate": "2026-07-29",
+          "wasPending": false,
+          "pendingPeople": []
+        }
+      ],
+      "absentPeople": [],
+      "reportText": "📋 Reporte semanal del equipo\n📅 viernes, 24 de julio de 2026\n\n• BA: Alejo\n  Periodo: 20 de jul de 2026 al 26 de jul de 2026\n  Entrega hábil: 21 de jul de 2026\n• Testing Report: Alejo\n  Periodo: 16 de jul de 2026 al 29 de jul de 2026\n  Entrega hábil: 29 de jul de 2026\n• TP & Repository: Jhohanson Jovel\n  Periodo: 16 de jul de 2026 al 29 de jul de 2026\n  Entrega hábil: 29 de jul de 2026\n• Stories Split: David Forero\n  Periodo: 16 de jul de 2026 al 29 de jul de 2026\n  Entrega hábil: 29 de jul de 2026"
+    },
     {
       "id": "weekly-report-2026-07-17",
       "reportDate": "2026-07-17",
