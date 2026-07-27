@@ -10,8 +10,8 @@
     {
       "id": "alejo",
       "name": "Alejo",
-      "vacationStart": "2026-07-28",
-      "vacationEnd": "2026-07-31"
+      "vacationStart": "",
+      "vacationEnd": ""
     },
     {
       "id": "jhohanson",
@@ -54,11 +54,9 @@
       "currentWasPending": false
     },
     "report": {
-      "nextIndex": 3,
-      "pendingPersonIds": [
-        "alejo"
-      ],
-      "currentPersonId": "jhohanson",
+      "nextIndex": 2,
+      "pendingPersonIds": [],
+      "currentPersonId": "alejo",
       "lastProcessedDate": "2026-07-16",
       "currentWasPending": false
     },
@@ -79,7 +77,7 @@
   },
   "history": [
     {
-      "id": "5e5adffb-3d77-4e2e-bed3-0a3b76dd55e4",
+      "id": "7d7a66cd-437c-462b-b988-758bc3476941",
       "taskId": "split",
       "taskName": "Stories Split",
       "assignedPersonId": "david",
@@ -91,7 +89,7 @@
       "summary": "Stories Split: David Forero"
     },
     {
-      "id": "7ca99a20-0ce5-497f-8629-70404438ff24",
+      "id": "db2a3d2e-ec3d-4480-b3d1-8367a7b0d6e9",
       "taskId": "repository",
       "taskName": "TP & Repository",
       "assignedPersonId": "jhohanson",
@@ -103,19 +101,19 @@
       "summary": "TP & Repository: Jhohanson Jovel"
     },
     {
-      "id": "0957d713-1e0c-46b3-9c8e-5ef7743937e3",
+      "id": "019359e3-ec25-4f34-8470-5002a2c82bd0",
       "taskId": "report",
       "taskName": "Testing Report",
-      "assignedPersonId": "jhohanson",
-      "assignedPersonName": "Jhohanson Jovel",
+      "assignedPersonId": "alejo",
+      "assignedPersonName": "Alejo",
       "rotationDate": "2026-07-16",
       "periodEnd": "2026-07-29",
       "deliveryDate": "2026-07-29",
       "wasPending": false,
-      "summary": "Testing Report: Jhohanson Jovel"
+      "summary": "Testing Report: Alejo"
     },
     {
-      "id": "a3b5da34-3eb5-4fb5-8147-870512516a08",
+      "id": "5d94ecfe-77af-4053-b18a-46a8242977eb",
       "taskId": "ba",
       "taskName": "BA",
       "assignedPersonId": "jhohanson",
@@ -127,7 +125,7 @@
       "summary": "BA: Jhohanson Jovel"
     },
     {
-      "id": "a9db92fe-1b8b-4a4e-a68e-78df0dec143c",
+      "id": "1d330f5f-6cb6-447d-8895-0c1529738157",
       "taskId": "ba",
       "taskName": "BA",
       "assignedPersonId": "alejo",
@@ -139,7 +137,7 @@
       "summary": "BA: Alejo"
     },
     {
-      "id": "b9b00833-e4d3-4a3e-b2ea-d069c1b2a1a9",
+      "id": "1ddf55c9-1f8c-44f7-b7ac-1bfd9d2caeb5",
       "taskId": "ba",
       "taskName": "BA",
       "assignedPersonId": "nata",

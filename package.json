@@ -7,7 +7,7 @@
     "app": "node scripts/update-reports.js && node scripts/serve.js",
     "serve": "node scripts/serve.js",
     "update": "node scripts/update-reports.js",
-    "pull": "git pull origin main",
+    "pull": "git fetch origin main && git restore --source=origin/main --staged --worktree data/state.json data/reports.json && git pull --ff-only origin main",
     "status": "git status",
     "push": "git add . && git commit -m \"Update Team Rotation Manager\" && git push origin main"
   }
