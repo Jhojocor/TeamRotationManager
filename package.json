@@ -1,13 +1,14 @@
 {
   "name": "team-rotation-manager",
-  "version": "2.0.0",
-  "description": "Administrador de rotaciones, vacaciones y reportes semanales.",
-  "private": true,
+  "version": "1.0.0",
   "type": "module",
+  "private": true,
   "scripts": {
-    "start": "node scripts/serve.js",
+    "app": "node scripts/update-reports.js && node scripts/serve.js",
+    "serve": "node scripts/serve.js",
     "update": "node scripts/update-reports.js",
-    "admin": "node scripts/update-reports.js && node scripts/serve.js",
-    "sync": "node scripts/update-reports.js --git"
+    "pull": "git pull origin main",
+    "status": "git status",
+    "push": "git add . && git commit -m \"Update Team Rotation Manager\" && git push origin main"
   }
 }

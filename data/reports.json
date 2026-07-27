@@ -1,6 +1,165 @@
 {
-  "lastUpdated": "2026-07-24T05:42:19.697Z",
+  "lastUpdated": "2026-07-27T13:07:37.017Z",
   "versions": [
+    {
+      "id": "version-2026-07-27T13:07:37.017Z",
+      "createdAt": "2026-07-27T13:07:37.017Z",
+      "reason": "Cambios guardados (2): Inicio de vacaciones de Alejo: sin fecha → 2026-07-28 | Fin de vacaciones de Alejo: sin fecha → 2026-07-31",
+      "stateSnapshot": {
+        "logicVersion": 1,
+        "people": [
+          {
+            "id": "nata",
+            "name": "Natalia Granados",
+            "vacationStart": "",
+            "vacationEnd": ""
+          },
+          {
+            "id": "alejo",
+            "name": "Alejo",
+            "vacationStart": "2026-07-28",
+            "vacationEnd": "2026-07-31"
+          },
+          {
+            "id": "jhohanson",
+            "name": "Jhohanson Jovel",
+            "vacationStart": "",
+            "vacationEnd": ""
+          },
+          {
+            "id": "david",
+            "name": "David Forero",
+            "vacationStart": "",
+            "vacationEnd": ""
+          },
+          {
+            "id": "daniela",
+            "name": "Daniela Baena",
+            "vacationStart": "",
+            "vacationEnd": ""
+          },
+          {
+            "id": "andres",
+            "name": "Andres Neira",
+            "vacationStart": "",
+            "vacationEnd": ""
+          },
+          {
+            "id": "luis",
+            "name": "Luis Crispim",
+            "vacationStart": "",
+            "vacationEnd": ""
+          }
+        ],
+        "customHolidays": [],
+        "taskState": {
+          "ba": {
+            "nextIndex": 3,
+            "pendingPersonIds": [],
+            "currentPersonId": "jhohanson",
+            "lastProcessedDate": "2026-07-27",
+            "currentWasPending": false
+          },
+          "report": {
+            "nextIndex": 3,
+            "pendingPersonIds": [
+              "alejo"
+            ],
+            "currentPersonId": "jhohanson",
+            "lastProcessedDate": "2026-07-16",
+            "currentWasPending": false
+          },
+          "repository": {
+            "nextIndex": 3,
+            "pendingPersonIds": [],
+            "currentPersonId": "jhohanson",
+            "lastProcessedDate": "2026-07-16",
+            "currentWasPending": false
+          },
+          "split": {
+            "nextIndex": 4,
+            "pendingPersonIds": [],
+            "currentPersonId": "david",
+            "lastProcessedDate": "2026-07-16",
+            "currentWasPending": false
+          }
+        },
+        "history": [
+          {
+            "id": "5e5adffb-3d77-4e2e-bed3-0a3b76dd55e4",
+            "taskId": "split",
+            "taskName": "Stories Split",
+            "assignedPersonId": "david",
+            "assignedPersonName": "David Forero",
+            "rotationDate": "2026-07-16",
+            "periodEnd": "2026-07-29",
+            "deliveryDate": "2026-07-29",
+            "wasPending": false,
+            "summary": "Stories Split: David Forero"
+          },
+          {
+            "id": "7ca99a20-0ce5-497f-8629-70404438ff24",
+            "taskId": "repository",
+            "taskName": "TP & Repository",
+            "assignedPersonId": "jhohanson",
+            "assignedPersonName": "Jhohanson Jovel",
+            "rotationDate": "2026-07-16",
+            "periodEnd": "2026-07-29",
+            "deliveryDate": "2026-07-29",
+            "wasPending": false,
+            "summary": "TP & Repository: Jhohanson Jovel"
+          },
+          {
+            "id": "0957d713-1e0c-46b3-9c8e-5ef7743937e3",
+            "taskId": "report",
+            "taskName": "Testing Report",
+            "assignedPersonId": "jhohanson",
+            "assignedPersonName": "Jhohanson Jovel",
+            "rotationDate": "2026-07-16",
+            "periodEnd": "2026-07-29",
+            "deliveryDate": "2026-07-29",
+            "wasPending": false,
+            "summary": "Testing Report: Jhohanson Jovel"
+          },
+          {
+            "id": "a3b5da34-3eb5-4fb5-8147-870512516a08",
+            "taskId": "ba",
+            "taskName": "BA",
+            "assignedPersonId": "jhohanson",
+            "assignedPersonName": "Jhohanson Jovel",
+            "rotationDate": "2026-07-27",
+            "periodEnd": "2026-08-02",
+            "deliveryDate": "2026-07-27",
+            "wasPending": false,
+            "summary": "BA: Jhohanson Jovel"
+          },
+          {
+            "id": "a9db92fe-1b8b-4a4e-a68e-78df0dec143c",
+            "taskId": "ba",
+            "taskName": "BA",
+            "assignedPersonId": "alejo",
+            "assignedPersonName": "Alejo",
+            "rotationDate": "2026-07-20",
+            "periodEnd": "2026-07-26",
+            "deliveryDate": "2026-07-21",
+            "wasPending": false,
+            "summary": "BA: Alejo"
+          },
+          {
+            "id": "b9b00833-e4d3-4a3e-b2ea-d069c1b2a1a9",
+            "taskId": "ba",
+            "taskName": "BA",
+            "assignedPersonId": "nata",
+            "assignedPersonName": "Natalia Granados",
+            "rotationDate": "2026-07-13",
+            "periodEnd": "2026-07-19",
+            "deliveryDate": "2026-07-13",
+            "wasPending": false,
+            "summary": "BA: Natalia Granados"
+          }
+        ]
+      }
+    },
     {
       "id": "version-2026-07-17T13:37:31.658Z",
       "createdAt": "2026-07-17T13:37:31.658Z",
