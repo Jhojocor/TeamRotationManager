@@ -9,15 +9,15 @@
     },
     {
       "id": "alejo",
-      "name": "Alejo",
+      "name": "Alejo Navarrete",
       "vacationStart": "",
       "vacationEnd": ""
     },
     {
       "id": "jhohanson",
       "name": "Jhohanson Jovel",
-      "vacationStart": "2026-07-29",
-      "vacationEnd": "2026-08-12"
+      "vacationStart": "",
+      "vacationEnd": ""
     },
     {
       "id": "david",
@@ -32,14 +32,8 @@
       "vacationEnd": ""
     },
     {
-      "id": "andres",
-      "name": "Andres Neira",
-      "vacationStart": "",
-      "vacationEnd": ""
-    },
-    {
-      "id": "luis",
-      "name": "Luis Crispim",
+      "id": "e6773962-1cff-466a-a46e-c5854d0b73ec",
+      "name": "Mateo Valencia",
       "vacationStart": "",
       "vacationEnd": ""
     }
@@ -61,11 +55,9 @@
       "currentWasPending": false
     },
     "repository": {
-      "nextIndex": 4,
-      "pendingPersonIds": [
-        "jhohanson"
-      ],
-      "currentPersonId": "david",
+      "nextIndex": 3,
+      "pendingPersonIds": [],
+      "currentPersonId": "jhohanson",
       "lastProcessedDate": "2026-07-16",
       "currentWasPending": false
     },
@@ -79,7 +71,7 @@
   },
   "history": [
     {
-      "id": "0315d257-376c-4f33-9df0-06855f3ffa5f",
+      "id": "fd191530-4e54-4c64-924a-6dbecf884085",
       "taskId": "split",
       "taskName": "Stories Split",
       "assignedPersonId": "david",
@@ -91,31 +83,31 @@
       "summary": "Stories Split: David Forero"
     },
     {
-      "id": "cf4b83d0-27f3-4f78-877e-dd1a1e301096",
+      "id": "5adaca10-bae5-452d-be29-4c6561c80d87",
       "taskId": "repository",
       "taskName": "TP & Repository",
-      "assignedPersonId": "david",
-      "assignedPersonName": "David Forero",
+      "assignedPersonId": "jhohanson",
+      "assignedPersonName": "Jhohanson Jovel",
       "rotationDate": "2026-07-16",
       "periodEnd": "2026-07-29",
       "deliveryDate": "2026-07-29",
       "wasPending": false,
-      "summary": "TP & Repository: David Forero"
+      "summary": "TP & Repository: Jhohanson Jovel"
     },
     {
-      "id": "3dfc0b12-e07e-42f8-a0b6-ece45e25a43d",
+      "id": "5cbb86ab-ebc0-427b-bfca-8e4776c8613f",
       "taskId": "report",
       "taskName": "Testing Report",
       "assignedPersonId": "alejo",
-      "assignedPersonName": "Alejo",
+      "assignedPersonName": "Alejo Navarrete",
       "rotationDate": "2026-07-16",
       "periodEnd": "2026-07-29",
       "deliveryDate": "2026-07-29",
       "wasPending": false,
-      "summary": "Testing Report: Alejo"
+      "summary": "Testing Report: Alejo Navarrete"
     },
     {
-      "id": "42ecf625-58aa-41d6-8bbd-ab016025536a",
+      "id": "4bdf0596-7139-40b2-8883-5546a835b2a2",
       "taskId": "ba",
       "taskName": "BA",
       "assignedPersonId": "jhohanson",
@@ -127,19 +119,19 @@
       "summary": "BA: Jhohanson Jovel"
     },
     {
-      "id": "5adddb8b-99b8-465f-8d7a-4981595c8d31",
+      "id": "de28a874-db8c-4585-a8ce-43835c84ca53",
       "taskId": "ba",
       "taskName": "BA",
       "assignedPersonId": "alejo",
-      "assignedPersonName": "Alejo",
+      "assignedPersonName": "Alejo Navarrete",
       "rotationDate": "2026-07-20",
       "periodEnd": "2026-07-26",
       "deliveryDate": "2026-07-21",
       "wasPending": false,
-      "summary": "BA: Alejo"
+      "summary": "BA: Alejo Navarrete"
     },
     {
-      "id": "1f9fed55-4b5d-4067-9464-fdb52fbcb511",
+      "id": "b5a6c254-e218-48e2-a541-fac39f9f0506",
       "taskId": "ba",
       "taskName": "BA",
       "assignedPersonId": "nata",
