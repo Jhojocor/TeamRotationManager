@@ -17,7 +17,7 @@
       "id": "jhohanson",
       "name": "Jhohanson Jovel",
       "vacationStart": "2026-07-29",
-      "vacationEnd": "2026-08-12"
+      "vacationEnd": "2026-08-11"
     },
     {
       "id": "david",
@@ -79,7 +79,7 @@
   },
   "history": [
     {
-      "id": "015a1e75-c158-48b7-b918-52c584ddb2c3",
+      "id": "80876321-cd17-44fa-81f2-343f714175cf",
       "taskId": "split",
       "taskName": "Stories Split",
       "assignedPersonId": "david",
@@ -91,7 +91,7 @@
       "summary": "Stories Split: David Forero"
     },
     {
-      "id": "c58ea441-2271-4319-af0e-daadd3fd74ab",
+      "id": "498da0a3-3154-4183-95ab-47459ad93ac6",
       "taskId": "repository",
       "taskName": "TP & Repository",
       "assignedPersonId": "david",
@@ -103,7 +103,7 @@
       "summary": "TP & Repository: David Forero"
     },
     {
-      "id": "4a499a37-0890-485e-81d5-5ee5e6587e23",
+      "id": "a1151d30-b22f-4162-9da9-4658eae259b2",
       "taskId": "report",
       "taskName": "Testing Report",
       "assignedPersonId": "alejo",
@@ -115,7 +115,7 @@
       "summary": "Testing Report: Alejo"
     },
     {
-      "id": "4d118a18-2f20-45b9-9e26-d43be0530bfa",
+      "id": "57687f77-f70c-4619-9b36-976f2e9044ec",
       "taskId": "ba",
       "taskName": "BA",
       "assignedPersonId": "jhohanson",
@@ -127,7 +127,7 @@
       "summary": "BA: Jhohanson Jovel"
     },
     {
-      "id": "a3ce012d-331d-4233-8308-ed32ca08d9a8",
+      "id": "dba92da2-7027-46c0-813b-cb2002d2332a",
       "taskId": "ba",
       "taskName": "BA",
       "assignedPersonId": "alejo",
@@ -139,7 +139,7 @@
       "summary": "BA: Alejo"
     },
     {
-      "id": "dd8434c9-0247-42af-9f9c-f3fa9f0ecedb",
+      "id": "32df8046-2ff7-4f7a-937b-84520b7966a6",
       "taskId": "ba",
       "taskName": "BA",
       "assignedPersonId": "nata",
