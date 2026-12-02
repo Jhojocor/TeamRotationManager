@@ -26,13 +26,13 @@
       "vacationEnd": ""
     },
     {
-      "id": "daniela",
+      "id": "c50620be-1c98-4811-8641-b031e5f9abff",
       "name": "Diego Forero",
       "vacationStart": "",
       "vacationEnd": ""
     },
     {
-      "id": "e6773962-1cff-466a-a46e-c5854d0b73ec",
+      "id": "ac45bd4a-a297-4f8d-bf23-73d590794752",
       "name": "Mateo Valencia",
       "vacationStart": "",
       "vacationEnd": ""
@@ -50,14 +50,14 @@
     "report": {
       "nextIndex": 5,
       "pendingPersonIds": [],
-      "currentPersonId": "daniela",
+      "currentPersonId": "c50620be-1c98-4811-8641-b031e5f9abff",
       "lastProcessedDate": "2026-11-19",
       "currentWasPending": false
     },
     "repository": {
       "nextIndex": 0,
       "pendingPersonIds": [],
-      "currentPersonId": "e6773962-1cff-466a-a46e-c5854d0b73ec",
+      "currentPersonId": "ac45bd4a-a297-4f8d-bf23-73d590794752",
       "lastProcessedDate": "2026-11-19",
       "currentWasPending": false
     },
@@ -71,7 +71,7 @@
   },
   "history": [
     {
-      "id": "95665ff5-c72e-40c7-8576-8432f55c8f0d",
+      "id": "9dbd5e0f-388e-4914-b2cc-a958e30eb7af",
       "taskId": "split",
       "taskName": "Stories Split",
       "assignedPersonId": "nata",
@@ -83,31 +83,31 @@
       "summary": "Stories Split: Natalia Granados"
     },
     {
-      "id": "d4d8feea-9d82-47f2-be33-c1cf897b2462",
+      "id": "32b6782d-475e-435e-8188-c761ab36dcd4",
       "taskId": "split",
       "taskName": "Stories Split",
-      "assignedPersonId": "e6773962-1cff-466a-a46e-c5854d0b73ec",
-      "assignedPersonName": "Mateo Valencia",
+      "assignedPersonId": "ac45bd4a-a297-4f8d-bf23-73d590794752",
+      "assignedPersonName": "Nueva persona",
       "rotationDate": "2026-11-05",
       "periodEnd": "2026-11-18",
       "deliveryDate": "2026-11-18",
       "wasPending": false,
-      "summary": "Stories Split: Mateo Valencia"
+      "summary": "Stories Split: Nueva persona"
     },
     {
-      "id": "7c3e703e-1140-47a4-b191-6f8608b3bd31",
+      "id": "c6a1cd0c-915c-450a-9fa4-daeea824e35e",
       "taskId": "split",
       "taskName": "Stories Split",
-      "assignedPersonId": "daniela",
-      "assignedPersonName": "Daniela Baena",
+      "assignedPersonId": "c50620be-1c98-4811-8641-b031e5f9abff",
+      "assignedPersonName": "Diego Forero",
       "rotationDate": "2026-10-22",
       "periodEnd": "2026-11-04",
       "deliveryDate": "2026-11-04",
       "wasPending": false,
-      "summary": "Stories Split: Daniela Baena"
+      "summary": "Stories Split: Diego Forero"
     },
     {
-      "id": "8a380eb0-54dc-40eb-af4c-e2499c495c8b",
+      "id": "262ff8dc-bd82-4f4b-8a0b-ec11284cdb8e",
       "taskId": "split",
       "taskName": "Stories Split",
       "assignedPersonId": "david",
@@ -119,7 +119,7 @@
       "summary": "Stories Split: David Forero"
     },
     {
-      "id": "96444622-ecd5-476e-867b-cba11c0c6849",
+      "id": "72008955-114e-408c-b470-a102d2b557be",
       "taskId": "split",
       "taskName": "Stories Split",
       "assignedPersonId": "jhohanson",
@@ -131,7 +131,7 @@
       "summary": "Stories Split: Jhohanson Jovel"
     },
     {
-      "id": "a0ab5d55-753f-443e-b825-112694896980",
+      "id": "63cb93ed-f9e5-498e-9376-2e68c41a8522",
       "taskId": "split",
       "taskName": "Stories Split",
       "assignedPersonId": "alejo",
@@ -143,7 +143,7 @@
       "summary": "Stories Split: Alejo Navarrete"
     },
     {
-      "id": "1b07b0f2-0b3e-4ad4-95dc-c5524be4f00c",
+      "id": "3b5adbda-d0e0-40cb-8be5-47d52eb9635d",
       "taskId": "split",
       "taskName": "Stories Split",
       "assignedPersonId": "nata",
@@ -155,31 +155,31 @@
       "summary": "Stories Split: Natalia Granados"
     },
     {
-      "id": "fe2dc7fc-fa25-43b2-b79a-7ce3087c62d7",
+      "id": "09a179e9-c240-476b-a353-61e9eb307093",
       "taskId": "split",
       "taskName": "Stories Split",
-      "assignedPersonId": "e6773962-1cff-466a-a46e-c5854d0b73ec",
-      "assignedPersonName": "Mateo Valencia",
+      "assignedPersonId": "ac45bd4a-a297-4f8d-bf23-73d590794752",
+      "assignedPersonName": "Nueva persona",
       "rotationDate": "2026-08-13",
       "periodEnd": "2026-08-26",
       "deliveryDate": "2026-08-26",
       "wasPending": false,
-      "summary": "Stories Split: Mateo Valencia"
+      "summary": "Stories Split: Nueva persona"
     },
     {
-      "id": "1bfc2c4d-5e4d-4858-965a-6628c0fe3ceb",
+      "id": "9f8d7f66-8d36-4e3f-aa01-315561dc89c5",
       "taskId": "split",
       "taskName": "Stories Split",
-      "assignedPersonId": "daniela",
-      "assignedPersonName": "Daniela Baena",
+      "assignedPersonId": "c50620be-1c98-4811-8641-b031e5f9abff",
+      "assignedPersonName": "Diego Forero",
       "rotationDate": "2026-07-30",
       "periodEnd": "2026-08-12",
       "deliveryDate": "2026-08-12",
       "wasPending": false,
-      "summary": "Stories Split: Daniela Baena"
+      "summary": "Stories Split: Diego Forero"
     },
     {
-      "id": "11238730-543f-45f3-86d7-ec63075e28b3",
+      "id": "4b478efb-17aa-47fc-9dbe-92a67e2f0521",
       "taskId": "split",
       "taskName": "Stories Split",
       "assignedPersonId": "david",
@@ -191,31 +191,31 @@
       "summary": "Stories Split: David Forero"
     },
     {
-      "id": "eb11e0d1-1b04-4d1c-8c0c-d394517ebd8a",
+      "id": "64161ca7-c2d7-4528-8f36-a62118fc9048",
       "taskId": "repository",
       "taskName": "TP & Repository",
-      "assignedPersonId": "e6773962-1cff-466a-a46e-c5854d0b73ec",
-      "assignedPersonName": "Mateo Valencia",
+      "assignedPersonId": "ac45bd4a-a297-4f8d-bf23-73d590794752",
+      "assignedPersonName": "Nueva persona",
       "rotationDate": "2026-11-19",
       "periodEnd": "2026-12-02",
       "deliveryDate": "2026-12-02",
       "wasPending": false,
-      "summary": "TP & Repository: Mateo Valencia"
+      "summary": "TP & Repository: Nueva persona"
     },
     {
-      "id": "f54e8eac-9c2e-4631-bb48-e9441e03d73d",
+      "id": "5cf768e1-e73a-4923-acfd-e145dca938a6",
       "taskId": "repository",
       "taskName": "TP & Repository",
-      "assignedPersonId": "daniela",
-      "assignedPersonName": "Daniela Baena",
+      "assignedPersonId": "c50620be-1c98-4811-8641-b031e5f9abff",
+      "assignedPersonName": "Diego Forero",
       "rotationDate": "2026-11-05",
       "periodEnd": "2026-11-18",
       "deliveryDate": "2026-11-18",
       "wasPending": false,
-      "summary": "TP & Repository: Daniela Baena"
+      "summary": "TP & Repository: Diego Forero"
     },
     {
-      "id": "e54cd99d-8e27-492f-8b1e-a5d095f81a16",
+      "id": "093aad35-a66c-4597-88a7-9e817b4eeca5",
       "taskId": "repository",
       "taskName": "TP & Repository",
       "assignedPersonId": "david",
@@ -227,7 +227,7 @@
       "summary": "TP & Repository: David Forero"
     },
     {
-      "id": "3c80e61f-a29a-440c-9220-a680af030018",
+      "id": "0d514919-d1ff-4391-ad5f-a10c2dd53f74",
       "taskId": "repository",
       "taskName": "TP & Repository",
       "assignedPersonId": "jhohanson",
@@ -239,7 +239,7 @@
       "summary": "TP & Repository: Jhohanson Jovel"
     },
     {
-      "id": "0f1f22b8-07a6-4a2c-849d-8f9136fc7135",
+      "id": "1da78c8a-8708-42df-82ac-060ea25d64d7",
       "taskId": "repository",
       "taskName": "TP & Repository",
       "assignedPersonId": "alejo",
@@ -251,7 +251,7 @@
       "summary": "TP & Repository: Alejo Navarrete"
     },
     {
-      "id": "e393ae48-6aeb-46f5-b0b9-69b9ab003583",
+      "id": "f8a1dec5-2f7e-4200-84cc-c36b3fdd0c34",
       "taskId": "repository",
       "taskName": "TP & Repository",
       "assignedPersonId": "nata",
@@ -263,31 +263,31 @@
       "summary": "TP & Repository: Natalia Granados"
     },
     {
-      "id": "ffe76fb5-cc5f-4de6-affa-a4782f4e14a2",
+      "id": "31e6ad79-8858-442d-82ae-e5bd60c06d93",
       "taskId": "repository",
       "taskName": "TP & Repository",
-      "assignedPersonId": "e6773962-1cff-466a-a46e-c5854d0b73ec",
-      "assignedPersonName": "Mateo Valencia",
+      "assignedPersonId": "ac45bd4a-a297-4f8d-bf23-73d590794752",
+      "assignedPersonName": "Nueva persona",
       "rotationDate": "2026-08-27",
       "periodEnd": "2026-09-09",
       "deliveryDate": "2026-09-09",
       "wasPending": false,
-      "summary": "TP & Repository: Mateo Valencia"
+      "summary": "TP & Repository: Nueva persona"
     },
     {
-      "id": "a44a3fa4-3855-4376-aa21-551586c26950",
+      "id": "928f1fc7-7d77-4e15-800a-5765e9971e59",
       "taskId": "repository",
       "taskName": "TP & Repository",
-      "assignedPersonId": "daniela",
-      "assignedPersonName": "Daniela Baena",
+      "assignedPersonId": "c50620be-1c98-4811-8641-b031e5f9abff",
+      "assignedPersonName": "Diego Forero",
       "rotationDate": "2026-08-13",
       "periodEnd": "2026-08-26",
       "deliveryDate": "2026-08-26",
       "wasPending": false,
-      "summary": "TP & Repository: Daniela Baena"
+      "summary": "TP & Repository: Diego Forero"
     },
     {
-      "id": "aa1e4cc3-6fa4-44ec-91aa-eb314313dcf6",
+      "id": "4c26f3cd-096c-4d19-9fda-a156b3e5ad75",
       "taskId": "repository",
       "taskName": "TP & Repository",
       "assignedPersonId": "david",
@@ -299,7 +299,7 @@
       "summary": "TP & Repository: David Forero"
     },
     {
-      "id": "176706cf-6951-4429-8203-732736193510",
+      "id": "0930f22d-8b5c-4516-8a5e-129dc3f24ef5",
       "taskId": "repository",
       "taskName": "TP & Repository",
       "assignedPersonId": "jhohanson",
@@ -311,19 +311,19 @@
       "summary": "TP & Repository: Jhohanson Jovel"
     },
     {
-      "id": "f0b2f521-09d9-46fc-8b91-a6b428cec82f",
+      "id": "556c488e-a901-4f61-b742-882181a06490",
       "taskId": "report",
       "taskName": "Testing Report",
-      "assignedPersonId": "daniela",
-      "assignedPersonName": "Daniela Baena",
+      "assignedPersonId": "c50620be-1c98-4811-8641-b031e5f9abff",
+      "assignedPersonName": "Diego Forero",
       "rotationDate": "2026-11-19",
       "periodEnd": "2026-12-02",
       "deliveryDate": "2026-12-02",
       "wasPending": false,
-      "summary": "Testing Report: Daniela Baena"
+      "summary": "Testing Report: Diego Forero"
     },
     {
-      "id": "34c52f84-a07a-4ee8-a719-362190d23854",
+      "id": "b8c80402-c979-4624-9982-ff1c389e389f",
       "taskId": "report",
       "taskName": "Testing Report",
       "assignedPersonId": "david",
@@ -335,7 +335,7 @@
       "summary": "Testing Report: David Forero"
     },
     {
-      "id": "c1919f98-5041-4168-a5aa-7efcda9c6c5f",
+      "id": "6d847ac4-8d0a-4ce1-b5be-fcd44286e93d",
       "taskId": "report",
       "taskName": "Testing Report",
       "assignedPersonId": "jhohanson",
@@ -347,7 +347,7 @@
       "summary": "Testing Report: Jhohanson Jovel"
     },
     {
-      "id": "555485f3-1fa6-4a16-b452-3f32991a80a9",
+      "id": "8ad7e84a-2fbf-4dd4-a78b-7a8e209e9154",
       "taskId": "report",
       "taskName": "Testing Report",
       "assignedPersonId": "alejo",
@@ -359,7 +359,7 @@
       "summary": "Testing Report: Alejo Navarrete"
     },
     {
-      "id": "4c173667-f68b-403e-85c3-840fc09d01d0",
+      "id": "53587bb0-203c-43f0-adb1-fdfd01d95605",
       "taskId": "report",
       "taskName": "Testing Report",
       "assignedPersonId": "nata",
@@ -371,31 +371,31 @@
       "summary": "Testing Report: Natalia Granados"
     },
     {
-      "id": "57704044-7079-439f-971c-b7a7e44366f4",
+      "id": "df16a5d2-824f-49aa-84e0-681356aeebb1",
       "taskId": "report",
       "taskName": "Testing Report",
-      "assignedPersonId": "e6773962-1cff-466a-a46e-c5854d0b73ec",
-      "assignedPersonName": "Mateo Valencia",
+      "assignedPersonId": "ac45bd4a-a297-4f8d-bf23-73d590794752",
+      "assignedPersonName": "Nueva persona",
       "rotationDate": "2026-09-10",
       "periodEnd": "2026-09-23",
       "deliveryDate": "2026-09-23",
       "wasPending": false,
-      "summary": "Testing Report: Mateo Valencia"
+      "summary": "Testing Report: Nueva persona"
     },
     {
-      "id": "0f61fe43-23e6-4aa1-a033-89b4342b4bbe",
+      "id": "83dee9c1-2c08-44ea-a1c8-4a761379014a",
       "taskId": "report",
       "taskName": "Testing Report",
-      "assignedPersonId": "daniela",
-      "assignedPersonName": "Daniela Baena",
+      "assignedPersonId": "c50620be-1c98-4811-8641-b031e5f9abff",
+      "assignedPersonName": "Diego Forero",
       "rotationDate": "2026-08-27",
       "periodEnd": "2026-09-09",
       "deliveryDate": "2026-09-09",
       "wasPending": false,
-      "summary": "Testing Report: Daniela Baena"
+      "summary": "Testing Report: Diego Forero"
     },
     {
-      "id": "3ff3ec68-0865-43c9-b2be-81ccae96f211",
+      "id": "3f32deae-be8e-45e9-97bb-7c9d1628c1da",
       "taskId": "report",
       "taskName": "Testing Report",
       "assignedPersonId": "david",
@@ -407,7 +407,7 @@
       "summary": "Testing Report: David Forero"
     },
     {
-      "id": "da1a5b43-b040-4b72-aa74-0df73ca6aa5d",
+      "id": "cd320fcd-5240-46a9-8dc6-9b73cff5ce32",
       "taskId": "report",
       "taskName": "Testing Report",
       "assignedPersonId": "jhohanson",
@@ -419,7 +419,7 @@
       "summary": "Testing Report: Jhohanson Jovel"
     },
     {
-      "id": "0262d053-78f0-4fd4-9467-28959f457622",
+      "id": "9f9ad21a-e4e5-4497-af7a-27c25c477123",
       "taskId": "report",
       "taskName": "Testing Report",
       "assignedPersonId": "alejo",
@@ -431,7 +431,7 @@
       "summary": "Testing Report: Alejo Navarrete"
     },
     {
-      "id": "bc9b67e1-b559-48c4-8656-b6065090178c",
+      "id": "3dbffcb6-711b-48b6-b09e-201cad00a8b0",
       "taskId": "ba",
       "taskName": "BA",
       "assignedPersonId": "jhohanson",
@@ -443,7 +443,7 @@
       "summary": "BA: Jhohanson Jovel"
     },
     {
-      "id": "77f99a1e-e66f-4eeb-bbf4-79518c6fac06",
+      "id": "b40edbff-15f5-4428-a6eb-4a99150a3246",
       "taskId": "ba",
       "taskName": "BA",
       "assignedPersonId": "alejo",
@@ -455,7 +455,7 @@
       "summary": "BA: Alejo Navarrete"
     },
     {
-      "id": "b58c781e-8c37-4bba-b05c-657ed2afee80",
+      "id": "975c8e04-590a-48e4-9f31-e1fea657e01d",
       "taskId": "ba",
       "taskName": "BA",
       "assignedPersonId": "nata",
@@ -467,31 +467,31 @@
       "summary": "BA: Natalia Granados"
     },
     {
-      "id": "34042079-cc02-4fd7-ac33-84d1dd65e00b",
+      "id": "1df85f10-7c48-43b9-87a0-224de9143a85",
       "taskId": "ba",
       "taskName": "BA",
-      "assignedPersonId": "e6773962-1cff-466a-a46e-c5854d0b73ec",
-      "assignedPersonName": "Mateo Valencia",
+      "assignedPersonId": "ac45bd4a-a297-4f8d-bf23-73d590794752",
+      "assignedPersonName": "Nueva persona",
       "rotationDate": "2026-11-09",
       "periodEnd": "2026-11-15",
       "deliveryDate": "2026-11-09",
       "wasPending": false,
-      "summary": "BA: Mateo Valencia"
+      "summary": "BA: Nueva persona"
     },
     {
-      "id": "3f7d006d-ef68-4fc7-b19d-5d46619dbfde",
+      "id": "59c1f8e4-029d-4d97-a6b2-ab69b243491d",
       "taskId": "ba",
       "taskName": "BA",
-      "assignedPersonId": "daniela",
-      "assignedPersonName": "Daniela Baena",
+      "assignedPersonId": "c50620be-1c98-4811-8641-b031e5f9abff",
+      "assignedPersonName": "Diego Forero",
       "rotationDate": "2026-11-02",
       "periodEnd": "2026-11-08",
       "deliveryDate": "2026-11-03",
       "wasPending": false,
-      "summary": "BA: Daniela Baena"
+      "summary": "BA: Diego Forero"
     },
     {
-      "id": "498bc848-9d07-4630-8ded-624a532973fc",
+      "id": "b67829c6-9a00-4eb6-a138-9dc28b617e1a",
       "taskId": "ba",
       "taskName": "BA",
       "assignedPersonId": "david",
@@ -503,7 +503,7 @@
       "summary": "BA: David Forero"
     },
     {
-      "id": "b8368ba8-aed2-456a-8f10-11d763aba91f",
+      "id": "aa404f17-7188-40a5-9d02-ae188a4774ac",
       "taskId": "ba",
       "taskName": "BA",
       "assignedPersonId": "jhohanson",
@@ -515,7 +515,7 @@
       "summary": "BA: Jhohanson Jovel"
     },
     {
-      "id": "26e79460-baeb-4d01-8003-5e99b94ede9c",
+      "id": "693af361-71d7-461a-8ace-c4a53946304f",
       "taskId": "ba",
       "taskName": "BA",
       "assignedPersonId": "alejo",
@@ -527,7 +527,7 @@
       "summary": "BA: Alejo Navarrete"
     },
     {
-      "id": "044c0762-0095-4f40-9733-f8f98b57ffe9",
+      "id": "d0e4e0dc-72b9-428e-8596-917eaff2d4f8",
       "taskId": "ba",
       "taskName": "BA",
       "assignedPersonId": "nata",
@@ -539,31 +539,31 @@
       "summary": "BA: Natalia Granados"
     },
     {
-      "id": "c4388ea4-ae7e-49d0-bede-ad6ebd46a5e2",
+      "id": "ca9daba4-1961-48d3-b128-fe10c56b4e81",
       "taskId": "ba",
       "taskName": "BA",
-      "assignedPersonId": "e6773962-1cff-466a-a46e-c5854d0b73ec",
-      "assignedPersonName": "Mateo Valencia",
+      "assignedPersonId": "ac45bd4a-a297-4f8d-bf23-73d590794752",
+      "assignedPersonName": "Nueva persona",
       "rotationDate": "2026-09-28",
       "periodEnd": "2026-10-04",
       "deliveryDate": "2026-09-28",
       "wasPending": false,
-      "summary": "BA: Mateo Valencia"
+      "summary": "BA: Nueva persona"
     },
     {
-      "id": "634a29cf-3c09-4c2e-860a-fc815aeb678c",
+      "id": "b895f5cc-a37f-4299-b08a-e33e404eb153",
       "taskId": "ba",
       "taskName": "BA",
-      "assignedPersonId": "daniela",
-      "assignedPersonName": "Daniela Baena",
+      "assignedPersonId": "c50620be-1c98-4811-8641-b031e5f9abff",
+      "assignedPersonName": "Diego Forero",
       "rotationDate": "2026-09-21",
       "periodEnd": "2026-09-27",
       "deliveryDate": "2026-09-21",
       "wasPending": false,
-      "summary": "BA: Daniela Baena"
+      "summary": "BA: Diego Forero"
     },
     {
-      "id": "48c1a646-8724-42f7-a9c3-47e6d613dd4c",
+      "id": "52432f06-3f35-45b3-8fce-9eddf0eeb245",
       "taskId": "ba",
       "taskName": "BA",
       "assignedPersonId": "david",
@@ -575,7 +575,7 @@
       "summary": "BA: David Forero"
     },
     {
-      "id": "fba2d731-7c63-4d05-8894-8a269ffb658a",
+      "id": "daede208-8131-443d-8228-1d850aff0ba6",
       "taskId": "ba",
       "taskName": "BA",
       "assignedPersonId": "jhohanson",
@@ -587,7 +587,7 @@
       "summary": "BA: Jhohanson Jovel"
     },
     {
-      "id": "541c04f2-36d5-4f6f-aec4-26b342d2a1a8",
+      "id": "0a693bce-c4fe-449d-9750-ab50dbf2d558",
       "taskId": "ba",
       "taskName": "BA",
       "assignedPersonId": "alejo",
@@ -599,7 +599,7 @@
       "summary": "BA: Alejo Navarrete"
     },
     {
-      "id": "db2eadfc-f52b-4add-b962-c0684b6b59e5",
+      "id": "f0d40a92-c0e0-4e68-9990-9ef1f0900f22",
       "taskId": "ba",
       "taskName": "BA",
       "assignedPersonId": "nata",
@@ -611,31 +611,31 @@
       "summary": "BA: Natalia Granados"
     },
     {
-      "id": "33202fae-2f64-4c86-a49c-a6a1bc013425",
+      "id": "f479cae1-b9ca-4f61-86fd-18ab18c323f8",
       "taskId": "ba",
       "taskName": "BA",
-      "assignedPersonId": "e6773962-1cff-466a-a46e-c5854d0b73ec",
-      "assignedPersonName": "Mateo Valencia",
+      "assignedPersonId": "ac45bd4a-a297-4f8d-bf23-73d590794752",
+      "assignedPersonName": "Nueva persona",
       "rotationDate": "2026-08-17",
       "periodEnd": "2026-08-23",
       "deliveryDate": "2026-08-18",
       "wasPending": false,
-      "summary": "BA: Mateo Valencia"
+      "summary": "BA: Nueva persona"
     },
     {
-      "id": "9ec9563c-df1b-43f9-a6cf-291c49944a13",
+      "id": "aa90e4ff-9e63-4420-98c3-80101c30567c",
       "taskId": "ba",
       "taskName": "BA",
-      "assignedPersonId": "daniela",
-      "assignedPersonName": "Daniela Baena",
+      "assignedPersonId": "c50620be-1c98-4811-8641-b031e5f9abff",
+      "assignedPersonName": "Diego Forero",
       "rotationDate": "2026-08-10",
       "periodEnd": "2026-08-16",
       "deliveryDate": "2026-08-10",
       "wasPending": false,
-      "summary": "BA: Daniela Baena"
+      "summary": "BA: Diego Forero"
     },
     {
-      "id": "952f96d3-fc28-4c92-a026-e457bf3f2cec",
+      "id": "ea304c65-e41f-4f54-8719-d1b0d70ede8a",
       "taskId": "ba",
       "taskName": "BA",
       "assignedPersonId": "david",
@@ -647,7 +647,7 @@
       "summary": "BA: David Forero"
     },
     {
-      "id": "04f9e391-c4ae-4c64-be26-02b6aa2f3103",
+      "id": "c022e842-d1c2-4fc9-8779-b20c0974627c",
       "taskId": "ba",
       "taskName": "BA",
       "assignedPersonId": "jhohanson",
@@ -659,7 +659,7 @@
       "summary": "BA: Jhohanson Jovel"
     },
     {
-      "id": "48ef98d7-6146-4d75-8a72-87690ef2f3a0",
+      "id": "086793f9-2a8b-41b9-8b7a-85b435e3bb1c",
       "taskId": "ba",
       "taskName": "BA",
       "assignedPersonId": "alejo",
@@ -671,7 +671,7 @@
       "summary": "BA: Alejo Navarrete"
     },
     {
-      "id": "e3f44c34-3016-435c-8302-eaf326b9bfbb",
+      "id": "527e0d95-0091-4da0-8e89-a09188ea65e9",
       "taskId": "ba",
       "taskName": "BA",
       "assignedPersonId": "nata",
