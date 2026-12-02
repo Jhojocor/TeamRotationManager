@@ -1,12 +1,10 @@
-import {
-  CONFIG
-} from "./config.js";
+
+import { CONFIG } from "./config.js";
 
 import {
   addDays,
   parseDate,
   positiveModulo,
-  createId,
   formatShortDate,
   clone
 } from "./utils.js";
@@ -18,88 +16,74 @@ import {
   countBusinessDays
 } from "./holidays.js";
 
-export function createTaskState(
-  people = []
-) {
-  /*
-    Protección por si se envía undefined,
-    null u otro valor que no sea un arreglo.
-  */
-  const safePeople =
-    Array.isArray(people)
-      ? people
-      : [];
+
+/* =========================================
+   1. ESTADO INICIAL DE LAS ROTACIONES
+========================================= */
+
+export function createTaskState(people = []) {
+  const safePeople = Array.isArray(people)
+    ? people
+    : [];
 
   const taskState = {};
 
-  CONFIG.tasks.forEach(
-    task => {
-      taskState[task.id] = {
-        nextIndex:
-          task.initialOffset %
-          Math.max(
-            safePeople.length,
-            1
-          ),
+  CONFIG.tasks.forEach(task => {
+    taskState[task.id] = {
+      nextIndex:
+        task.initialOffset %
+        Math.max(safePeople.length, 1),
 
-        pendingPersonIds:
-          [],
+      pendingPersonIds: [],
 
-        currentPersonId:
-          null,
+      currentPersonId: null,
 
-        lastProcessedDate:
-          null,
+      lastProcessedDate: null,
 
-        currentWasPending:
-          false
-      };
-    }
-  );
+      currentWasPending: false
+    };
+  });
 
   return taskState;
 }
 
-export function hasCompleteVacation(
-  person
-) {
+
+/* =========================================
+   2. VALIDACIÓN DE VACACIONES
+========================================= */
+
+export function hasCompleteVacation(person) {
   return Boolean(
-    person.vacationStart &&
-    person.vacationEnd
+    person?.vacationStart &&
+    person?.vacationEnd
   );
 }
 
-export function hasIncompleteVacation(
-  person
-) {
+export function hasIncompleteVacation(person) {
   return Boolean(
     (
-      person.vacationStart &&
-      !person.vacationEnd
+      person?.vacationStart &&
+      !person?.vacationEnd
     ) ||
     (
-      !person.vacationStart &&
-      person.vacationEnd
+      !person?.vacationStart &&
+      person?.vacationEnd
     )
   );
 }
 
-export function hasInvalidVacation(
-  person
-) {
-  if (
-    !hasCompleteVacation(person)
-  ) {
+export function hasInvalidVacation(person) {
+  if (!hasCompleteVacation(person)) {
     return false;
   }
 
+  const start = parseDate(person.vacationStart);
+  const end = parseDate(person.vacationEnd);
+
   return (
-    parseDate(
-      person.vacationEnd
-    ) <
-    parseDate(
-      person.vacationStart
-    )
+    Number.isNaN(start.getTime()) ||
+    Number.isNaN(end.getTime()) ||
+    end < start
   );
 }
 
@@ -115,50 +99,59 @@ export function isPersonOnVacation(
     return false;
   }
 
-  const date =
-    parseDate(dateString);
+  const date = parseDate(dateString);
 
-  return (
-    date >=
-      parseDate(
-        person.vacationStart
-      ) &&
-    date <=
-      parseDate(
-        person.vacationEnd
-      )
+  const start = parseDate(
+    person.vacationStart
   );
+
+  const end = parseDate(
+    person.vacationEnd
+  );
+
+  return date >= start && date <= end;
 }
+
+
+/* =========================================
+   3. BUSCAR PERSONAS
+========================================= */
 
 export function getPersonById(
   state,
   personId
 ) {
   return state.people.find(
-    person =>
-      person.id === personId
+    person => person.id === personId
   );
 }
+
+
+/* =========================================
+   4. PERIODOS DE ROTACIÓN
+========================================= */
 
 export function getTaskPeriod(
   task,
   rotationDate,
   state
 ) {
-  const endDate =
-    addDays(
+  const endDate = addDays(
+    rotationDate,
+    task.frequencyDays - 1
+  );
+
+  const totalBusinessDays =
+    countBusinessDays(
       rotationDate,
-      task.frequencyDays - 1
+      endDate,
+      state
     );
 
-  return {
-    startDate:
-      rotationDate,
-
-    endDate,
-
-    deliveryDate:
-      task.id === "ba"
+  const deliveryDate =
+    totalBusinessDays === 0
+      ? null
+      : task.id === "ba"
         ? getNextBusinessDay(
             rotationDate,
             state
@@ -166,9 +159,19 @@ export function getTaskPeriod(
         : getPreviousBusinessDay(
             endDate,
             state
-          )
+          );
+
+  return {
+    startDate: rotationDate,
+    endDate,
+    deliveryDate
   };
 }
+
+
+/* =========================================
+   5. CONTAR DÍAS HÁBILES DISPONIBLES
+========================================= */
 
 export function countAvailableBusinessDays(
   person,
@@ -177,102 +180,46 @@ export function countAvailableBusinessDays(
   state
 ) {
   let count = 0;
-  let currentDate =
-    startDate;
+  let currentDate = startDate;
 
   while (
     parseDate(currentDate) <=
     parseDate(endDate)
   ) {
-    if (
+    const businessDay =
       isBusinessDay(
         currentDate,
         state
-      ) &&
-      !isPersonOnVacation(
+      );
+
+    const onVacation =
+      isPersonOnVacation(
         person,
         currentDate
-      )
-    ) {
+      );
+
+    if (businessDay && !onVacation) {
       count++;
     }
 
-    currentDate =
-      addDays(
-        currentDate,
-        1
-      );
+    currentDate = addDays(
+      currentDate,
+      1
+    );
   }
 
   return count;
 }
 
-export function isPersonEligibleForTask(
-  person,
-  task,
-  rotationDate,
-  state
-) {
-  if (
-    !person ||
-    !person.name.trim()
-  ) {
-    return false;
-  }
 
-  if (
-    hasIncompleteVacation(person) ||
-    hasInvalidVacation(person)
-  ) {
-    return false;
-  }
+/* =========================================
+   6. CALCULAR DISPONIBILIDAD
 
-  const period =
-    getTaskPeriod(
-      task,
-      rotationDate,
-      state
-    );
+   BA: 100 % de días hábiles.
 
-  if (task.id === "ba") {
-    return !isPersonOnVacation(
-      person,
-      period.deliveryDate
-    );
-  }
-
-  const totalBusinessDays =
-    countBusinessDays(
-      period.startDate,
-      period.endDate,
-      state
-    );
-
-  const availableBusinessDays =
-    countAvailableBusinessDays(
-      person,
-      period.startDate,
-      period.endDate,
-      state
-    );
-
-  const minimumRequired =
-    Math.ceil(
-      totalBusinessDays * 0.5
-    );
-
-  const availableOnDelivery =
-    !isPersonOnVacation(
-      person,
-      period.deliveryDate
-    );
-
-  return (
-    availableBusinessDays >=
-      minimumRequired &&
-    availableOnDelivery
-  );
-}
+   Otras tareas: 50 % de días hábiles
+   y disponibilidad el día de entrega.
+========================================= */
 
 export function getEligibilityDetails(
   person,
@@ -280,38 +227,11 @@ export function getEligibilityDetails(
   rotationDate,
   state
 ) {
-  const period =
-    getTaskPeriod(
-      task,
-      rotationDate,
-      state
-    );
-
-  if (task.id === "ba") {
-    const available =
-      !isPersonOnVacation(
-        person,
-        period.deliveryDate
-      );
-
-    return {
-      eligible:
-        available,
-
-      text:
-        available
-          ? `Disponible el primer día hábil: ${
-              formatShortDate(
-                period.deliveryDate
-              )
-            }.`
-          : `No disponible el primer día hábil: ${
-              formatShortDate(
-                period.deliveryDate
-              )
-            }.`
-    };
-  }
+  const period = getTaskPeriod(
+    task,
+    rotationDate,
+    state
+  );
 
   const totalBusinessDays =
     countBusinessDays(
@@ -319,6 +239,45 @@ export function getEligibilityDetails(
       period.endDate,
       state
     );
+
+  const requiredPercentage =
+    task.id === "ba" ? 100 : 50;
+
+  const minimumRequired =
+    Math.ceil(
+      totalBusinessDays *
+      requiredPercentage / 100
+    );
+
+  if (
+    !person ||
+    !String(person.name || "").trim()
+  ) {
+    return {
+      eligible: false,
+      totalBusinessDays,
+      availableBusinessDays: 0,
+      minimumRequired,
+      availabilityPercentage: 0,
+      availableOnDelivery: false,
+      text: "Persona no disponible."
+    };
+  }
+
+  if (
+    hasIncompleteVacation(person) ||
+    hasInvalidVacation(person)
+  ) {
+    return {
+      eligible: false,
+      totalBusinessDays,
+      availableBusinessDays: 0,
+      minimumRequired,
+      availabilityPercentage: 0,
+      availableOnDelivery: false,
+      text: "Las fechas de vacaciones son inválidas o incompletas."
+    };
+  }
 
   const availableBusinessDays =
     countAvailableBusinessDays(
@@ -328,139 +287,246 @@ export function getEligibilityDetails(
       state
     );
 
-  const minimumRequired =
-    Math.ceil(
-      totalBusinessDays * 0.5
-    );
+  const unavailableBusinessDays =
+    totalBusinessDays -
+    availableBusinessDays;
+
+  const availabilityPercentage =
+    totalBusinessDays > 0
+      ? Math.round(
+          availableBusinessDays /
+          totalBusinessDays * 100
+        )
+      : 0;
 
   const availableOnDelivery =
+    Boolean(period.deliveryDate) &&
     !isPersonOnVacation(
       person,
       period.deliveryDate
     );
 
-  return {
-    eligible:
-      availableBusinessDays >=
-        minimumRequired &&
-      availableOnDelivery,
+  /*
+    Si todo el periodo es no laboral,
+    no asignamos responsable.
+  */
 
-    text:
-      `${availableBusinessDays} de ` +
-      `${totalBusinessDays} días hábiles disponibles. ` +
-      `Mínimo: ${minimumRequired}. ` +
-      (
-        availableOnDelivery
-          ? `Disponible para la entrega del ${
-              formatShortDate(
-                period.deliveryDate
-              )
-            }.`
-          : `No disponible para la entrega del ${
-              formatShortDate(
-                period.deliveryDate
-              )
-            }.`
-      )
+  if (totalBusinessDays === 0) {
+    return {
+      eligible: false,
+      totalBusinessDays,
+      availableBusinessDays,
+      unavailableBusinessDays,
+      minimumRequired,
+      availabilityPercentage,
+      availableOnDelivery,
+      text: "El periodo no contiene días hábiles."
+    };
+  }
+
+  /*
+    REGLA ESPECIAL PARA BA.
+
+    Debe estar disponible durante
+    todos los días hábiles de la semana.
+  */
+
+  if (task.id === "ba") {
+    const eligible =
+      availableBusinessDays ===
+      totalBusinessDays;
+
+    const text = eligible
+      ? `${availableBusinessDays} de ` +
+        `${totalBusinessDays} días hábiles disponibles. ` +
+        `Cumple el 100 % requerido para BA.`
+      : `${availableBusinessDays} de ` +
+        `${totalBusinessDays} días hábiles disponibles. ` +
+        `BA requiere el 100 %. ` +
+        `Días de ausencia: ${unavailableBusinessDays}.`;
+
+    return {
+      eligible,
+      totalBusinessDays,
+      availableBusinessDays,
+      unavailableBusinessDays,
+      minimumRequired,
+      availabilityPercentage,
+      availableOnDelivery,
+      text
+    };
+  }
+
+  /*
+    REGLA PARA TAREAS QUINCENALES.
+  */
+
+  const meetsMinimumAvailability =
+    availableBusinessDays >=
+    minimumRequired;
+
+  const eligible =
+    meetsMinimumAvailability &&
+    availableOnDelivery;
+
+  let text =
+    `${availableBusinessDays} de ` +
+    `${totalBusinessDays} días hábiles disponibles ` +
+    `(${availabilityPercentage} %). ` +
+    `Mínimo requerido: ${minimumRequired}. `;
+
+  if (!meetsMinimumAvailability) {
+    text +=
+      "No cumple la disponibilidad mínima. ";
+  }
+
+  if (availableOnDelivery) {
+    text +=
+      `Disponible para la entrega del ` +
+      `${formatShortDate(period.deliveryDate)}.`;
+  } else {
+    text +=
+      `No disponible para la entrega del ` +
+      `${formatShortDate(period.deliveryDate)}.`;
+  }
+
+  return {
+    eligible,
+    totalBusinessDays,
+    availableBusinessDays,
+    unavailableBusinessDays,
+    minimumRequired,
+    availabilityPercentage,
+    availableOnDelivery,
+    text
   };
 }
 
-export function synchronizeTaskState(
+
+/* =========================================
+   7. VALIDAR SI UNA PERSONA PUEDE
+      REALIZAR UNA TAREA
+========================================= */
+
+export function isPersonEligibleForTask(
+  person,
+  task,
+  rotationDate,
   state
 ) {
+  return getEligibilityDetails(
+    person,
+    task,
+    rotationDate,
+    state
+  ).eligible;
+}
+
+
+/* =========================================
+   8. SINCRONIZAR ESTADO DE LAS TAREAS
+========================================= */
+
+export function synchronizeTaskState(state) {
   if (
+    !state ||
     !Array.isArray(state.people)
   ) {
-    state.people = [];
-  }
-
-  if (!state.taskState) {
-    state.taskState =
-      createTaskState(
-        state.people
-      );
-  }
-
-  const validIds =
-    state.people.map(
-      person => person.id
+    throw new Error(
+      "El estado no contiene una lista válida de personas."
     );
+  }
 
-  CONFIG.tasks.forEach(
-    task => {
-      if (
-        !state.taskState[
-          task.id
-        ]
-      ) {
-        state.taskState[
-          task.id
-        ] = {
-          nextIndex:
-            task.initialOffset %
-            Math.max(
-              state.people.length,
-              1
-            ),
+  if (!Array.isArray(state.customHolidays)) {
+    state.customHolidays = [];
+  }
 
-          pendingPersonIds: [],
+  if (
+    !state.taskState ||
+    typeof state.taskState !== "object"
+  ) {
+    state.taskState =
+      createTaskState(state.people);
+  }
 
-          currentPersonId: null,
-
-          lastProcessedDate: null,
-
-          currentWasPending: false
-        };
-      }
-
-      const taskData =
-        state.taskState[
-          task.id
-        ];
-
-      taskData.pendingPersonIds =
-        Array.isArray(
-          taskData.pendingPersonIds
-        )
-          ? [
-              ...new Set(
-                taskData.pendingPersonIds
-              )
-            ].filter(
-              personId =>
-                validIds.includes(
-                  personId
-                )
-            )
-          : [];
-
-      if (
-        taskData.currentPersonId &&
-        !validIds.includes(
-          taskData.currentPersonId
-        )
-      ) {
-        taskData.currentPersonId =
-          null;
-      }
-
-      taskData.nextIndex =
-        state.people.length
-          ? positiveModulo(
-              Number(
-                taskData.nextIndex
-              ) || 0,
-
-              state.people.length
-            )
-          : 0;
-
-      taskData.currentWasPending =
-        Boolean(
-          taskData.currentWasPending
-        );
-    }
+  const validIds = new Set(
+    state.people.map(person => person.id)
   );
+
+  CONFIG.tasks.forEach(task => {
+    if (!state.taskState[task.id]) {
+      state.taskState[task.id] = {
+        nextIndex:
+          task.initialOffset %
+          Math.max(state.people.length, 1),
+
+        pendingPersonIds: [],
+
+        currentPersonId: null,
+
+        lastProcessedDate: null,
+
+        currentWasPending: false
+      };
+    }
+
+    const taskData =
+      state.taskState[task.id];
+
+    taskData.pendingPersonIds =
+      Array.isArray(taskData.pendingPersonIds)
+        ? [...new Set(
+            taskData.pendingPersonIds
+          )].filter(
+            personId => validIds.has(personId)
+          )
+        : [];
+
+    if (
+      taskData.currentPersonId &&
+      !validIds.has(taskData.currentPersonId)
+    ) {
+      taskData.currentPersonId = null;
+    }
+
+    taskData.nextIndex =
+      state.people.length > 0
+        ? positiveModulo(
+            Math.trunc(
+              Number(taskData.nextIndex) || 0
+            ),
+            state.people.length
+          )
+        : 0;
+
+    taskData.currentWasPending =
+      Boolean(taskData.currentWasPending);
+
+    taskData.lastProcessedDate =
+      taskData.lastProcessedDate || null;
+  });
+
+  return state;
+}
+
+
+/* =========================================
+   9. ADMINISTRAR TURNOS PENDIENTES
+========================================= */
+
+function addPendingPerson(
+  taskData,
+  personId
+) {
+  if (
+    !taskData.pendingPersonIds.includes(
+      personId
+    )
+  ) {
+    taskData.pendingPersonIds.push(
+      personId
+    );
+  }
 }
 
 function findAvailablePendingPerson(
@@ -470,23 +536,21 @@ function findAvailablePendingPerson(
   rotationDate
 ) {
   const pendingIndex =
-    taskData.pendingPersonIds
-      .findIndex(
-        personId => {
-          const person =
-            getPersonById(
-              state,
-              personId
-            );
+    taskData.pendingPersonIds.findIndex(
+      personId => {
+        const person = getPersonById(
+          state,
+          personId
+        );
 
-          return isPersonEligibleForTask(
-            person,
-            task,
-            rotationDate,
-            state
-          );
-        }
-      );
+        return isPersonEligibleForTask(
+          person,
+          task,
+          rotationDate,
+          state
+        );
+      }
+    );
 
   if (pendingIndex === -1) {
     return null;
@@ -505,25 +569,54 @@ function findAvailablePendingPerson(
   return personId;
 }
 
+
+/* =========================================
+   10. ASIGNAR SIGUIENTE RESPONSABLE
+========================================= */
+
 function assignNextPerson(
   state,
   task,
   rotationDate
 ) {
   const taskData =
-    state.taskState[
-      task.id
-    ];
+    state.taskState[task.id];
 
-  if (!state.people.length) {
-    taskData.currentPersonId =
-      null;
+  const peopleCount =
+    state.people.length;
 
-    taskData.currentWasPending =
-      false;
+  taskData.currentWasPending = false;
 
+  if (peopleCount === 0) {
+    taskData.currentPersonId = null;
     return null;
   }
+
+  const period = getTaskPeriod(
+    task,
+    rotationDate,
+    state
+  );
+
+  /*
+    Una semana o sprint sin días hábiles
+    no consume ningún turno.
+  */
+
+  if (!period.deliveryDate) {
+    taskData.currentPersonId = null;
+    return null;
+  }
+
+  /*
+    PRIORIDAD 1:
+
+    Recuperar un turno pendiente.
+
+    No avanzamos nextIndex porque
+    la persona que cubrió anteriormente
+    ya consumió su turno.
+  */
 
   const pendingPersonId =
     findAvailablePendingPerson(
@@ -537,14 +630,16 @@ function assignNextPerson(
     taskData.currentPersonId =
       pendingPersonId;
 
-    taskData.currentWasPending =
-      true;
+    taskData.currentWasPending = true;
 
     return pendingPersonId;
   }
 
-  const peopleCount =
-    state.people.length;
+  /*
+    PRIORIDAD 2:
+
+    Continuar el orden normal.
+  */
 
   const startingIndex =
     positiveModulo(
@@ -568,7 +663,7 @@ function assignNextPerson(
 
     if (
       !person ||
-      !person.name.trim()
+      !String(person.name || "").trim()
     ) {
       continue;
     }
@@ -581,25 +676,32 @@ function assignNextPerson(
         state
       );
 
+    /*
+      Si no está disponible,
+      conserva un turno pendiente.
+    */
+
     if (!eligible) {
-      if (
-        !taskData
-          .pendingPersonIds
-          .includes(person.id)
-      ) {
-        taskData
-          .pendingPersonIds
-          .push(person.id);
-      }
+      addPendingPerson(
+        taskData,
+        person.id
+      );
 
       continue;
     }
 
+    /*
+      La persona que cubre consume
+      su turno normalmente.
+
+      La próxima rotación continuará
+      después de esta persona.
+    */
+
     taskData.currentPersonId =
       person.id;
 
-    taskData.currentWasPending =
-      false;
+    taskData.currentWasPending = false;
 
     taskData.nextIndex =
       positiveModulo(
@@ -610,14 +712,20 @@ function assignNextPerson(
     return person.id;
   }
 
-  taskData.currentPersonId =
-    null;
+  /*
+    Nadie cumple las condiciones.
+  */
 
-  taskData.currentWasPending =
-    false;
+  taskData.currentPersonId = null;
+  taskData.currentWasPending = false;
 
   return null;
 }
+
+
+/* =========================================
+   11. HISTORIAL DE ROTACIONES
+========================================= */
 
 function addHistoryEntry(
   state,
@@ -630,60 +738,76 @@ function addHistoryEntry(
     state.history = [];
   }
 
-  const exists =
-    state.history.some(
-      item =>
-        item.taskId === task.id &&
-        item.rotationDate ===
-          rotationDate
-    );
+  const exists = state.history.some(
+    item =>
+      item.taskId === task.id &&
+      item.rotationDate === rotationDate
+  );
 
   if (exists) {
     return;
   }
 
-  const person =
-    getPersonById(
-      state,
-      personId
-    );
+  const person = getPersonById(
+    state,
+    personId
+  );
 
   const personName =
-    person?.name.trim() ||
+    person?.name?.trim() ||
     "Sin responsable";
 
-  const period =
-    getTaskPeriod(
-      task,
-      rotationDate,
-      state
-    );
+  const period = getTaskPeriod(
+    task,
+    rotationDate,
+    state
+  );
+
+  const eligibility = person
+    ? getEligibilityDetails(
+        person,
+        task,
+        rotationDate,
+        state
+      )
+    : null;
 
   state.history.unshift({
-    id:
-      createId(),
+    /*
+      ID determinista para evitar cambios
+      artificiales al recalcular el estado.
+    */
 
-    taskId:
-      task.id,
+    id: `${task.id}-${rotationDate}`,
 
-    taskName:
-      task.name,
+    taskId: task.id,
 
-    assignedPersonId:
-      personId,
+    taskName: task.name,
 
-    assignedPersonName:
-      personName,
+    assignedPersonId: personId,
+
+    assignedPersonName: personName,
 
     rotationDate,
 
-    periodEnd:
-      period.endDate,
+    periodEnd: period.endDate,
 
-    deliveryDate:
-      period.deliveryDate,
+    deliveryDate: period.deliveryDate,
 
     wasPending,
+
+    availabilityPercentage:
+      eligibility?.availabilityPercentage ?? null,
+
+    availableBusinessDays:
+      eligibility?.availableBusinessDays ?? null,
+
+    totalBusinessDays:
+      eligibility?.totalBusinessDays ?? null,
+
+    pendingPersonIds: [
+      ...state.taskState[task.id].pendingPersonIds
+    ],
 
     summary:
       `${task.name}: ${personName}` +
@@ -694,12 +818,21 @@ function addHistoryEntry(
       )
   });
 
-  state.history =
-    state.history.slice(
-      0,
-      250
-    );
+  state.history.sort(
+    (first, second) =>
+      second.rotationDate.localeCompare(
+        first.rotationDate
+      ) ||
+      first.taskId.localeCompare(
+        second.taskId
+      )
+  );
 }
+
+
+/* =========================================
+   12. PROCESAR ROTACIONES HASTA UNA FECHA
+========================================= */
 
 export function processRotationsUntil(
   state,
@@ -708,61 +841,68 @@ export function processRotationsUntil(
 ) {
   synchronizeTaskState(state);
 
-  CONFIG.tasks.forEach(
-    task => {
-      const taskData =
-        state.taskState[
-          task.id
-        ];
+  if (
+    !targetDateString ||
+    Number.isNaN(
+      parseDate(targetDateString).getTime()
+    )
+  ) {
+    throw new Error(
+      "La fecha objetivo de rotación no es válida."
+    );
+  }
 
-      let nextRotationDate =
-        taskData.lastProcessedDate
-          ? addDays(
-              taskData.lastProcessedDate,
-              task.frequencyDays
-            )
-          : task.baseDate;
+  CONFIG.tasks.forEach(task => {
+    const taskData =
+      state.taskState[task.id];
 
-      while (
-        parseDate(
-          nextRotationDate
-        ) <=
-        parseDate(
-          targetDateString
-        )
-      ) {
-        const assignedPersonId =
-          assignNextPerson(
-            state,
-            task,
-            nextRotationDate
-          );
-
-        taskData.lastProcessedDate =
-          nextRotationDate;
-
-        if (recordHistory) {
-          addHistoryEntry(
-            state,
-            task,
-            assignedPersonId,
-            nextRotationDate,
-            taskData
-              .currentWasPending
-          );
-        }
-
-        nextRotationDate =
-          addDays(
-            nextRotationDate,
+    let nextRotationDate =
+      taskData.lastProcessedDate
+        ? addDays(
+            taskData.lastProcessedDate,
             task.frequencyDays
-          );
+          )
+        : task.baseDate;
+
+    while (
+      parseDate(nextRotationDate) <=
+      parseDate(targetDateString)
+    ) {
+      const assignedPersonId =
+        assignNextPerson(
+          state,
+          task,
+          nextRotationDate
+        );
+
+      taskData.lastProcessedDate =
+        nextRotationDate;
+
+      if (recordHistory) {
+        addHistoryEntry(
+          state,
+          task,
+          assignedPersonId,
+          nextRotationDate,
+          taskData.currentWasPending
+        );
       }
+
+      nextRotationDate = addDays(
+        nextRotationDate,
+        task.frequencyDays
+      );
     }
-  );
+  });
 
   return state;
 }
+
+
+/* =========================================
+   13. RECONSTRUIR ESTADO PARA SIMULACIONES
+       Y REPORTES HISTÓRICOS
+========================================= */
 
 export function rebuildStateUntil(
   sourceState,
@@ -780,12 +920,10 @@ export function rebuildStateUntil(
   const rebuiltState =
     clone(sourceState);
 
-  if (
-    !Array.isArray(
-      rebuiltState.people
-    )
-  ) {
-    rebuiltState.people = [];
+  if (!Array.isArray(rebuiltState.people)) {
+    throw new Error(
+      "El estado fuente no contiene personas válidas."
+    );
   }
 
   if (
@@ -812,6 +950,11 @@ export function rebuildStateUntil(
   return rebuiltState;
 }
 
+
+/* =========================================
+   14. RECALCULAR ESTADO ACTUAL
+========================================= */
+
 export function recalculateStateUntil(
   state,
   targetDateString
@@ -821,24 +964,17 @@ export function recalculateStateUntil(
     typeof state !== "object"
   ) {
     throw new Error(
-      "No se recibió un estado válido para recalcular."
+      "No se recibió un estado válido."
     );
   }
 
-  /*
-    Garantiza que people siempre sea una lista.
-  */
-  if (
-    !Array.isArray(state.people)
-  ) {
-    state.people = [];
+  if (!Array.isArray(state.people)) {
+    throw new Error(
+      "El estado no contiene una lista válida de personas."
+    );
   }
 
-  if (
-    !Array.isArray(
-      state.customHolidays
-    )
-  ) {
+  if (!Array.isArray(state.customHolidays)) {
     state.customHolidays = [];
   }
 
@@ -858,111 +994,110 @@ export function recalculateStateUntil(
   return state;
 }
 
-export function getCurrentAssignments(
-  state
-) {
+
+/* =========================================
+   15. OBTENER ASIGNACIONES ACTUALES
+========================================= */
+
+export function getCurrentAssignments(state) {
   synchronizeTaskState(state);
 
-  return CONFIG.tasks.map(
-    task => {
-      const taskData =
-        state.taskState[
-          task.id
-        ];
+  return CONFIG.tasks.map(task => {
+    const taskData =
+      state.taskState[task.id];
 
-      const person =
-        getPersonById(
-          state,
-          taskData.currentPersonId
-        );
+    const person = getPersonById(
+      state,
+      taskData.currentPersonId
+    );
 
-      const pendingPeople =
-        taskData.pendingPersonIds
-          .map(
-            personId =>
-              getPersonById(
-                state,
-                personId
-              )
+    const pendingPeople =
+      taskData.pendingPersonIds
+        .map(
+          personId => getPersonById(
+            state,
+            personId
           )
-          .filter(Boolean);
+        )
+        .filter(Boolean);
 
-      return {
-        ...task,
+    return {
+      ...task,
 
-        personId:
-          person?.id || null,
+      personId:
+        person?.id || null,
 
-        person:
-          person?.name.trim() ||
-          "Sin responsable",
+      person:
+        person?.name?.trim() ||
+        "Sin responsable",
 
-        lastProcessedDate:
-          taskData.lastProcessedDate,
+      lastProcessedDate:
+        taskData.lastProcessedDate,
 
-        currentWasPending:
-          taskData.currentWasPending,
+      currentWasPending:
+        taskData.currentWasPending,
 
-        pendingPeople
-      };
-    }
-  );
+      pendingPeople
+    };
+  });
 }
+
+
+/* =========================================
+   16. OBTENER ASIGNACIONES HISTÓRICAS
+========================================= */
 
 export function getHistoricalAssignments(
   state,
   targetDateString
 ) {
-  return CONFIG.tasks.map(
-    task => {
-      const latest =
-        state.history
-          .filter(
-            item =>
-              item.taskId === task.id &&
-              item.rotationDate &&
-              parseDate(
-                item.rotationDate
-              ) <=
-              parseDate(
-                targetDateString
-              )
+  const history =
+    Array.isArray(state.history)
+      ? state.history
+      : [];
+
+  return CONFIG.tasks.map(task => {
+    const latest = history
+      .filter(
+        item =>
+          item.taskId === task.id &&
+          item.rotationDate &&
+          parseDate(item.rotationDate) <=
+          parseDate(targetDateString)
+      )
+      .sort(
+        (first, second) =>
+          parseDate(second.rotationDate) -
+          parseDate(first.rotationDate)
+      )[0];
+
+    const pendingPeople =
+      (latest?.pendingPersonIds || [])
+        .map(
+          personId => getPersonById(
+            state,
+            personId
           )
-          .sort(
-            (first, second) =>
-              parseDate(
-                second.rotationDate
-              ) -
-              parseDate(
-                first.rotationDate
-              )
-          )[0];
+        )
+        .filter(Boolean);
 
-      return {
-        ...task,
+    return {
+      ...task,
 
-        personId:
-          latest
-            ?.assignedPersonId ||
-          null,
+      personId:
+        latest?.assignedPersonId || null,
 
-        person:
-          latest
-            ?.assignedPersonName ||
-          "Sin registro histórico",
+      person:
+        latest?.assignedPersonName ||
+        "Sin registro histórico",
 
-        lastProcessedDate:
-          latest
-            ?.rotationDate ||
-          null,
+      lastProcessedDate:
+        latest?.rotationDate || null,
 
-        currentWasPending:
-          latest
-            ?.wasPending ||
-          false,
+      currentWasPending:
+        latest?.wasPending || false,
 
-        pendingPeople: []
-      };
-    }
-  );
+      pendingPeople
+    };
+  });
 }
